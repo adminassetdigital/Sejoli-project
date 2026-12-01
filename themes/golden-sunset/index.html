@@ -109,61 +109,46 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Ultra-Smooth Curtain Cover Transition */
+        /* Ultra-Smooth Minimalist Dissolve Cover Transition */
         #cover-lockscreen {
             height: 100vh;
             height: 100dvh;
             max-height: 100dvh;
             overflow: hidden;
-            transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1),
-                        opacity 1.05s cubic-bezier(0.76, 0, 0.24, 1),
-                        filter 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform, opacity, filter;
-            transform: translateY(0);
+            transform: scale(1);
             opacity: 1;
             filter: blur(0px);
         }
         #cover-lockscreen.unlocked {
-            transform: translateY(-100%);
+            transform: scale(1.025);
             opacity: 0;
             filter: blur(8px);
             pointer-events: none;
         }
         #cover-lockscreen .cover-stage {
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
             will-change: transform, opacity;
         }
         #cover-lockscreen.unlocked .cover-stage {
-            transform: translateY(-24px) scale(0.98);
+            transform: translateY(-16px);
             opacity: 0;
         }
 
-        /* Fluid Cover Arch & Typography Sizing for Any Device Height */
-        .cover-arch-frame {
-            border-radius: 9999px 9999px 20px 20px;
-            width: clamp(82px, 17vh, 134px);
-            height: clamp(104px, 22vh, 172px);
-        }
-        .cover-arch-ring {
-            border-radius: 9999px 9999px 24px 24px;
-        }
+        /* Minimalist Cover Responsive Typographic Scale */
         .cover-names-fluid {
-            font-size: clamp(2rem, 5.2vh, 3.4rem);
-            line-height: 1.1;
+            font-size: clamp(2.75rem, 6.8vh, 5rem);
+            line-height: 1.06;
         }
         @media (max-height: 670px) {
-            .cover-arch-frame {
-                width: 74px !important;
-                height: 94px !important;
+            .cover-names-fluid {
+                font-size: clamp(2.35rem, 6vh, 3.5rem);
             }
             .cover-hide-short {
                 display: none !important;
-            }
-        }
-        @media (max-height: 580px) {
-            .cover-arch-frame {
-                width: 62px !important;
-                height: 78px !important;
             }
         }
 
@@ -172,14 +157,6 @@
             background-color: var(--gs-paper);
             border: 1px solid rgba(181, 116, 36, 0.18);
             box-shadow: 0 12px 32px -12px rgba(42, 23, 10, 0.08);
-        }
-
-        /* Cover Smoked Bronze Glass Card */
-        .cover-glass-plaque {
-            background: rgba(33, 19, 12, 0.68);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(232, 216, 191, 0.24);
         }
 
         /* Floating Navigation Active State */
@@ -231,102 +208,83 @@
 <body class="bg-sunset-ivory text-sunset-espresso antialiased overflow-hidden selection:bg-amberGold-400 selection:text-white">
 
     <!-- ============================================================== -->
-    <!-- 1. GOLDEN SUNSET EDITORIAL COVER / LOCKSCREEN                  -->
+    <!-- 1. GOLDEN SUNSET MINIMALIST TYPOGRAPHIC COVER / LOCKSCREEN     -->
     <!-- ============================================================== -->
     <section
         id="cover-lockscreen"
-        class="fixed inset-0 z-50 w-full flex items-center justify-center text-center px-4 sm:px-6 py-4 bg-sunset-espresso text-amberGold-50 select-none"
+        class="fixed inset-0 z-50 w-full bg-sunset-ivory text-sunset-espresso select-none flex flex-col justify-between items-center text-center px-6 py-8 sm:py-12"
         aria-label="Sampul Undangan"
     >
-        <!-- Full-Bleed Golden Hour Backdrop & Measured Contrast Scrim -->
+        <!-- Borderless Whisper-Subtle Warm Sunlit Backdrop -->
         <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-            <img
-                id="cover-bg-image"
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
-                referrerPolicy="no-referrer"
-                onerror="this.style.display='none'"
-                alt="Golden Sunset Backdrop"
-                class="w-full h-full object-cover object-center opacity-35 scale-105 filter blur-[1.5px]"
-            />
-            <!-- Deep Dusk Gradient Scrim for >= 4.5:1 Legibility -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#1A0E06]/90 via-[#2C180E]/75 to-[#160B05]/95"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,150,66,0.22)_0%,rgba(26,14,6,0.92)_72%)]"></div>
+            <div class="absolute inset-0 opacity-[0.12] filter blur-[2px] scale-105">
+                <img
+                    id="cover-bg-image"
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
+                    referrerPolicy="no-referrer"
+                    onerror="this.style.display='none'"
+                    alt=""
+                    class="w-full h-full object-cover object-center"
+                />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/85 via-[#FAF6F0]/75 to-[#FAF6F0]/95"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(217,155,67,0.16)_0%,transparent_62%)]"></div>
         </div>
 
-        <!-- Subtle Hairline Architectural Frame on Tablet & Desktop -->
-        <div class="absolute inset-4 sm:inset-7 border border-amberGold-200/15 rounded-2xl pointer-events-none z-10 hidden sm:block"></div>
-
-        <!-- Optically Centered Stage -->
-        <div class="cover-stage relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center">
-            <!-- Quiet Editorial Kicker (Zero-Pill) -->
-            <p id="cover-subheading" class="text-[10px] sm:text-xs tracking-[0.32em] uppercase font-semibold text-amberGold-200/90 mb-2.5 sm:mb-3">
+        <!-- Top Editorial Header -->
+        <div class="cover-stage relative z-10 w-full max-w-xl mx-auto pt-2 flex flex-col items-center">
+            <p id="cover-subheading" class="text-[10px] sm:text-xs tracking-[0.34em] uppercase font-semibold text-amberGold-700/90">
                 The Wedding Celebration
             </p>
+            <div class="w-px h-6 sm:h-8 bg-amberGold-600/35 mt-3.5 cover-hide-short" aria-hidden="true"></div>
+        </div>
 
-            <!-- Sunlit Arch Couple Frame -->
-            <div class="relative mb-3 sm:mb-4">
-                <div class="absolute -inset-2 cover-arch-ring border border-amberGold-300/35 pointer-events-none"></div>
-                <div class="cover-arch-frame photo-fallback-bg overflow-hidden border border-amberGold-300/80 relative shadow-[0_20px_50px_rgba(0,0,0,0.55)] flex items-center justify-center">
-                    <svg class="w-10 h-10 text-amberGold-100/70 absolute pointer-events-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25">
-                        <circle cx="24" cy="24" r="14"/>
-                        <path d="M6 34 C 14 26, 34 26, 42 34"/>
-                        <path d="M24 4 V 9 M10 10 L 14 14 M38 10 L 34 14"/>
-                    </svg>
-                    <img
-                        id="cover-couple-photo"
-                        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
-                        referrerPolicy="no-referrer"
-                        onerror="this.style.opacity='0'"
-                        alt="Potret Mempelai"
-                        class="relative z-10 w-full h-full object-cover object-center transition-transform duration-700"
-                    />
-                    <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#1A0E06]/55 via-transparent to-transparent pointer-events-none"></div>
-                </div>
-            </div>
-
-            <!-- Grand Couple Names -->
-            <h1 id="cover-couple-names" class="editorial-display cover-names-fluid font-semibold golden-glow-text tracking-wide px-2">
+        <!-- Center Focal Typographic Composition -->
+        <div class="cover-stage relative z-10 w-full max-w-2xl mx-auto my-auto py-4 flex flex-col items-center">
+            <h1 id="cover-couple-names" class="editorial-display cover-names-fluid font-semibold text-sunset-espresso tracking-tight">
                 <span id="cover-groom-name">Soren</span>
-                <span class="italic font-normal text-amberGold-200 px-1.5">&amp;</span>
+                <span class="italic font-normal text-amberGold-600 text-[0.72em] px-2 sm:px-3">&amp;</span>
                 <span id="cover-bride-name">Freya</span>
             </h1>
 
-            <!-- Clean Unboxed Wedding Date -->
-            <div class="mt-2 sm:mt-2.5 flex items-center justify-center gap-3 text-[11px] sm:text-xs tracking-[0.22em] uppercase text-amberGold-200/90 font-medium">
-                <span class="h-px w-6 sm:w-8 bg-amberGold-300/40" aria-hidden="true"></span>
-                <span id="cover-wedding-date">SABTU, 24 OKTOBER 2026</span>
-                <span class="h-px w-6 sm:w-8 bg-amberGold-300/40" aria-hidden="true"></span>
+            <div class="mt-4 sm:mt-5 flex items-center justify-center gap-3.5 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-amberGold-800/85 font-medium">
+                <span class="w-6 sm:w-8 h-px bg-amberGold-600/40" aria-hidden="true"></span>
+                <span id="cover-wedding-date" class="tabular-nums-strict">SABTU, 24 OKTOBER 2026</span>
+                <span class="w-6 sm:w-8 h-px bg-amberGold-600/40" aria-hidden="true"></span>
             </div>
 
-            <!-- Guest Invitation Plaque (Single Surface, Clean Whitespace) -->
-            <div class="w-full max-w-[330px] sm:max-w-[370px] mt-4 sm:mt-5 mb-4 sm:mb-5 cover-glass-plaque rounded-2xl px-5 py-4 sm:px-6 sm:py-5 shadow-2xl">
-                <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-amberGold-200/75 font-medium">
+            <div class="w-10 h-px bg-amberGold-600/30 mx-auto my-6 sm:my-8 cover-hide-short" aria-hidden="true"></div>
+
+            <!-- Unboxed Clean Guest Greeting -->
+            <div class="w-full max-w-sm mx-auto mt-4 sm:mt-0">
+                <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-amberGold-700/80 font-medium">
                     Kepada Yth. Bapak/Ibu/Saudara/i
                 </p>
-                <h2 id="guest-name-cover" class="editorial-display text-2xl sm:text-[1.75rem] font-semibold text-amberGold-50 mt-1.5 leading-snug break-words">
+                <h2 id="guest-name-cover" class="editorial-display text-2xl sm:text-[2.1rem] font-semibold text-sunset-espresso mt-1.5 leading-snug break-words">
                     Tamu Undangan
                 </h2>
-                <p class="text-[10px] text-amberGold-200/60 mt-2 leading-relaxed cover-hide-short">
+                <p class="text-[11px] text-amberGold-800/65 mt-2 leading-relaxed cover-hide-short">
                     Mohon maaf apabila ada kesalahan penulisan nama atau gelar.
                 </p>
             </div>
+        </div>
 
-            <!-- Primary CTA Button -->
-            <div class="flex flex-col items-center">
-                <button
-                    id="btn-open-invitation"
-                    type="button"
-                    onclick="openInvitation()"
-                    class="group relative min-h-[46px] py-3 px-8 rounded-full bg-gradient-to-r from-[#E4BF72] via-[#D99B43] to-[#C98A32] text-sunset-espresso font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-[0_14px_30px_rgba(201,150,66,0.35)] hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-3 cursor-pointer overflow-hidden whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amberGold-200"
-                >
-                    <span class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none"></span>
-                    <i class="fa-solid fa-envelope-open text-xs"></i>
-                    <span>Buka Undangan</span>
-                </button>
-                <p class="text-[10px] text-amberGold-200/65 tracking-[0.16em] uppercase mt-2.5">
-                    Sentuh untuk membuka &amp; memutar musik
-                </p>
-            </div>
+        <!-- Bottom Action Anchor -->
+        <div class="cover-stage relative z-10 w-full max-w-md mx-auto pb-2 flex flex-col items-center">
+            <button
+                id="btn-open-invitation"
+                type="button"
+                onclick="openInvitation()"
+                class="group relative min-h-[46px] py-3 px-9 rounded-full bg-sunset-espresso text-sunset-ivory font-semibold text-xs tracking-[0.2em] uppercase shadow-[0_14px_30px_-8px_rgba(33,19,12,0.32)] hover:bg-sunset-umber active:scale-[0.98] transition-all duration-200 inline-flex items-center justify-center gap-3 cursor-pointer overflow-hidden whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amberGold-500"
+            >
+                <span class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-amberGold-300/20 to-transparent pointer-events-none"></span>
+                <i class="fa-solid fa-envelope-open text-[11px] text-amberGold-300"></i>
+                <span>Buka Undangan</span>
+                <i class="fa-solid fa-arrow-right text-[11px] text-amberGold-300/80 transition-transform duration-200 group-hover:translate-x-0.5"></i>
+            </button>
+            <p class="text-[10px] text-amberGold-700/75 tracking-[0.18em] uppercase mt-3">
+                Sentuh untuk membuka &amp; memutar musik
+            </p>
         </div>
     </section>
 
