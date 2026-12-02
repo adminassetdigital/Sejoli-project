@@ -236,7 +236,7 @@
     <section
       id="cover-lockscreen"
       aria-label="Sampul Undangan Pernikahan"
-      class="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col items-center justify-between overflow-y-auto bg-alabaster px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center sm:px-6 sm:py-10"
+      class="fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col items-center justify-between overflow-y-auto bg-alabaster px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center sm:px-6 sm:py-10"
     >
       <div class="pointer-events-none absolute inset-0 overflow-hidden">
         <img
@@ -298,7 +298,7 @@
     </section>
 
     <!-- MAIN APPLICATION CONTAINER -->
-    <main id="main-invitation" class="w-full min-h-screen overflow-x-hidden pb-24">
+    <main id="main-invitation" class="w-full min-h-screen overflow-x-clip pb-24">
       <!-- 2. HERO & LIVE COUNTDOWN -->
       <section id="hero" class="relative w-full overflow-hidden border-b border-stone-900/10 bg-alabaster">
         <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch gap-10 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:py-20">
@@ -660,34 +660,34 @@
     <nav
       id="floating-nav"
       aria-label="Navigasi Bagian Undangan"
-      class="glass-nav fixed bottom-4 inset-x-0 z-40 mx-auto hidden opacity-0 transition-all duration-700 w-[92%] max-w-[440px] items-center justify-between rounded-2xl px-1.5 py-1.5"
+      class="glass-nav fixed bottom-4 inset-x-0 z-50 mx-auto hidden opacity-0 pointer-events-none transition-all duration-700 w-[92%] max-w-[440px] items-center justify-between rounded-2xl px-1.5 py-1.5"
     >
       <a
         href="#hero"
         data-section="hero"
         aria-label="Home"
         title="Home"
-        class="nav-item is-active flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item is-active cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-solid fa-house text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-solid fa-house text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         href="#couple"
         data-section="couple"
         aria-label="Couple"
         title="Couple"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-regular fa-heart text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-regular fa-heart text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         href="#events"
         data-section="events"
         aria-label="Acara"
         title="Acara"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-regular fa-calendar text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-regular fa-calendar text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         id="nav-link-video"
@@ -695,9 +695,9 @@
         data-section="video-section"
         aria-label="Video"
         title="Video"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-solid fa-play text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-solid fa-play text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         id="nav-link-stories"
@@ -705,9 +705,9 @@
         data-section="stories"
         aria-label="Kisah"
         title="Kisah"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-solid fa-book-open text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-solid fa-book-open text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         id="nav-link-gallery"
@@ -715,9 +715,9 @@
         data-section="gallery"
         aria-label="Galeri"
         title="Galeri"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-regular fa-images text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-regular fa-images text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         id="nav-link-gifts"
@@ -725,18 +725,18 @@
         data-section="gifts"
         aria-label="Hadiah"
         title="Hadiah"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-solid fa-gift text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-solid fa-gift text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
       <a
         href="#rsvp"
         data-section="rsvp"
         aria-label="RSVP"
         title="RSVP"
-        class="nav-item flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
+        class="nav-item cursor-pointer select-none flex h-10 flex-1 items-center justify-center rounded-xl text-stone-600 transition-colors duration-200 hover:text-charcoal"
       >
-        <i class="fa-regular fa-envelope-open text-xs sm:text-sm" aria-hidden="true"></i>
+        <i class="fa-regular fa-envelope-open text-xs sm:text-sm pointer-events-none" aria-hidden="true"></i>
       </a>
     </nav>
 
@@ -2155,8 +2155,8 @@
             floatingAudio.classList.remove('hidden');
           }
           if (floatingNav) {
-            floatingNav.classList.remove('hidden');
-            floatingNav.classList.add('flex');
+            floatingNav.classList.remove('hidden', 'pointer-events-none');
+            floatingNav.classList.add('flex', 'pointer-events-auto');
           }
 
           setTimeout(() => {
@@ -2179,8 +2179,9 @@
         }
 
         function initScrollSpy() {
+          const floatingNav = document.getElementById('floating-nav');
           const navItems = Array.from(document.querySelectorAll('#floating-nav a[data-section]'));
-          if (navItems.length === 0) return;
+          if (!floatingNav || navItems.length === 0) return;
 
           let programmaticScrollUntil = 0;
           let rafPending = false;
@@ -2221,25 +2222,23 @@
             setActiveNavItem(currentId);
           };
 
-          navItems.forEach((link) => {
-            link.addEventListener('click', (e) => {
-              e.preventDefault();
-              const targetId =
-                link.getAttribute('data-section') || (link.getAttribute('href') || '').replace(/^#/, '');
-              const targetEl = targetId ? document.getElementById(targetId) : null;
-              if (!targetEl || window.getComputedStyle(targetEl).display === 'none') return;
+          floatingNav.addEventListener('click', (e) => {
+            const link = e.target.closest('a[data-section], a[href^="#"]');
+            if (!link) return;
+            e.preventDefault();
 
-              programmaticScrollUntil = Date.now() + 900;
-              setActiveNavItem(targetId);
+            const targetId =
+              link.getAttribute('data-section') || (link.getAttribute('href') || '').replace(/^#/, '');
+            const targetEl = targetId ? document.getElementById(targetId) : null;
+            if (!targetEl || window.getComputedStyle(targetEl).display === 'none') return;
 
-              const currentScroll = window.scrollY || window.pageYOffset || 0;
-              const targetTop = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + currentScroll));
-              const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            programmaticScrollUntil = Date.now() + 900;
+            setActiveNavItem(targetId);
 
-              window.scrollTo({
-                top: targetTop,
-                behavior: prefersReduced ? 'auto' : 'smooth',
-              });
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            targetEl.scrollIntoView({
+              behavior: prefersReduced ? 'auto' : 'smooth',
+              block: 'start',
             });
           });
 
@@ -2259,6 +2258,8 @@
           syncActiveSectionFromScroll();
         }
 
+        window.openInvitation = openInvitation;
+
         document.addEventListener('DOMContentLoaded', async () => {
           // 1. Dynamic Guest Name (?to= / ?kpd=)
           const guestName = parseGuestFromSearch(window.location.search, 'Tamu Undangan');
@@ -2268,6 +2269,15 @@
           if (rsvpNameInput && guestName !== 'Tamu Undangan') {
             rsvpNameInput.value = guestName;
           }
+
+          // Bind primary interactive triggers immediately
+          const openBtn = document.getElementById('btn-open-invitation');
+          if (openBtn) openBtn.addEventListener('click', openInvitation);
+
+          const audioBtn = document.getElementById('floating-audio-btn');
+          if (audioBtn) audioBtn.addEventListener('click', () => toggleAudio());
+
+          initScrollSpy();
 
           // 2. Fetch Data from Supabase if non-demo slug, else fallback to DEMO_CONFIG
           let remoteConfig = null;
@@ -2297,15 +2307,6 @@
 
           applyConfig(remoteConfig || window.invitationData || window.config || DEMO_CONFIG);
           loadWishes();
-          initScrollSpy();
-
-          // 3. Cover Open Trigger
-          const openBtn = document.getElementById('btn-open-invitation');
-          if (openBtn) openBtn.addEventListener('click', openInvitation);
-
-          // 4. Floating Audio Button
-          const audioBtn = document.getElementById('floating-audio-btn');
-          if (audioBtn) audioBtn.addEventListener('click', () => toggleAudio());
 
           // 5. Lightbox Events
           const lbClose = document.getElementById('lightbox-close');

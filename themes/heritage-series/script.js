@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Setup intersection observer for smooth animation
     setupScrollAnimations();
+    setupFloatingNav();
 });
 
 let currentInvitationSlug = 'demo';
@@ -338,6 +339,7 @@ window.openInvitation = function() {
     const cover = document.getElementById('cover-screen');
     const mainContent = document.getElementById('main-content');
     const audioBtn = document.getElementById('audio-btn');
+    const floatingNav = document.getElementById('floating-nav');
 
     if (cover) {
         cover.style.transform = 'translateY(-100vh)';
@@ -352,6 +354,13 @@ window.openInvitation = function() {
 
     if (audioBtn) {
         audioBtn.classList.remove('hidden');
+    }
+
+    if (floatingNav) {
+        floatingNav.classList.remove('hidden');
+        setTimeout(() => {
+            floatingNav.classList.remove('opacity-0', 'translate-y-4');
+        }, 250);
     }
 
     // Play Audio
@@ -532,10 +541,12 @@ function setupCountdown(firstEvent, explicitCountdownDate) {
 
 function renderStories(stories) {
     const section = document.getElementById('story-section');
+    const navLink = document.getElementById('nav-link-story');
     const container = document.getElementById('story-timeline');
     if (!section || !container) return;
 
     section.style.display = 'block';
+    if (navLink) navLink.style.display = 'flex';
     container.innerHTML = stories.map((s) => `
         <div class="bg-white p-5 rounded-xl border-l-4 border-heritage-gold shadow-md">
             <span class="text-[11px] font-mono text-heritage-gold font-bold block mb-1 uppercase tracking-wider">${s.date || ''}</span>
@@ -548,10 +559,12 @@ function renderStories(stories) {
 
 function renderGallery(gallery) {
     const section = document.getElementById('gallery-section');
+    const navLink = document.getElementById('nav-link-gallery');
     const grid = document.getElementById('gallery-grid');
     if (!section || !grid) return;
 
     section.style.display = 'block';
+    if (navLink) navLink.style.display = 'flex';
     grid.innerHTML = gallery.map((img, i) => {
         const isWide = (i % 3 === 0);
         return `
@@ -578,30 +591,52 @@ window.closeLightbox = function() {
 
 function renderVideo(youtubeUrl) {
     const section = document.getElementById('video-section');
+    const navLink = document.getElementById('nav-link-video');
     const iframe = document.getElementById('youtube-iframe');
     if (!section || !iframe) return;
 
-    let videoId = '';
-    if (youtubeUrl.includes('youtu.be/')) {
-        videoId = youtubeUrl.split('youtu.be/')[1]?.split('?')[0];
-    } else if (youtubeUrl.includes('watch?v=')) {
-        videoId = youtubeUrl.split('watch?v=')[1]?.split('&')[0];
-    } else if (youtubeUrl.includes('embed/')) {
-        videoId = youtubeUrl.split('embed/')[1]?.split('?')[0];
+    const cleanUrl = String(youtubeUrl || '').trim();
+    if (!cleanUrl || cleanUrl === '-' || cleanUrl.toLowerCase() === 'none' || cleanUrl.toLowerCase() === 'null') {
+        section.style.display = 'none';
+        if (navLink) navLink.style.display = 'none';
+        iframe.src = '';
+        return;
     }
 
-    if (videoId) {
-        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+    let videoId = '';
+    if (cleanUrl.includes('youtu.be/')) {
+        videoId = cleanUrl.split('youtu.be/')[1]?.split(/[?#&]/)[0] || '';
+    } else if (cleanUrl.includes('watch?v=')) {
+        videoId = cleanUrl.split('watch?v=')[1]?.split('&')[0] || '';
+    } else if (cleanUrl.includes('embed/')) {
+        videoId = cleanUrl.split('embed/')[1]?.split(/[?#&]/)[0] || '';
+    } else if (cleanUrl.includes('shorts/')) {
+        videoId = cleanUrl.split('shorts/')[1]?.split(/[?#&]/)[0] || '';
+    } else if (cleanUrl.includes('live/')) {
+        videoId = cleanUrl.split('live/')[1]?.split(/[?#&]/)[0] || '';
+    } else if (/^[a-zA-Z0-9_-]{11}$/.test(cleanUrl)) {
+        videoId = cleanUrl;
+    }
+
+    if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
         section.style.display = 'block';
+        if (navLink) navLink.style.display = 'flex';
+    } else {
+        section.style.display = 'none';
+        if (navLink) navLink.style.display = 'none';
+        iframe.src = '';
     }
 }
 
 function renderGifts(gifts) {
     const section = document.getElementById('gifts-section');
+    const navLink = document.getElementById('nav-link-gifts');
     const container = document.getElementById('gifts-container');
     if (!section || !container) return;
 
     section.style.display = 'block';
+    if (navLink) navLink.style.display = 'flex';
 
     const getBankLogo = (bank) => {
         const b = (bank || '').toLowerCase();
@@ -827,6 +862,52 @@ function setupScrollAnimations() {
     document.querySelectorAll('.fade-in').forEach(el => {
         observer.observe(el);
     });
+}
+
+function setupFloatingNav() {
+    const navLinks = Array.from(document.querySelectorAll('#floating-nav a[href^="#"]'));
+    if (!navLinks.length) return;
+
+    const setActive = (targetId) => {
+        navLinks.forEach((link) => {
+            const sec = link.getAttribute('data-section') || link.getAttribute('href').slice(1);
+            if (sec === targetId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    };
+
+    navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('data-section') || link.getAttribute('href').slice(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl && targetEl.style.display !== 'none') {
+                e.preventDefault();
+                setActive(targetId);
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    const sectionIds = ['hero', 'couple', 'events', 'story-section', 'gallery-section', 'video-section', 'rsvp-section', 'gifts-section'];
+    const updateActiveOnScroll = () => {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let currentId = 'hero';
+
+        sectionIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el || el.style.display === 'none' || el.offsetParent === null) return;
+            if (el.offsetTop <= scrollPos) {
+                currentId = id;
+            }
+        });
+
+        setActive(currentId);
+    };
+
+    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
 }
 
 function formatTimeAgo(dateString) {

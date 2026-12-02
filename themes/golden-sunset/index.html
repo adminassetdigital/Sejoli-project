@@ -743,29 +743,29 @@
         class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-sunset-paper/92 backdrop-blur-xl rounded-full border border-amberGold-500/25 px-3 py-1.5 shadow-[0_14px_35px_rgba(33,19,12,0.16)] hidden transition-opacity duration-500 opacity-0"
     >
         <div class="flex justify-around items-center text-amberGold-800/80 text-xs">
-            <a href="#hero" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Beranda" aria-label="Beranda">
-                <i class="fa-solid fa-house text-sm"></i>
+            <a href="#hero" class="nav-item active flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Beranda" aria-label="Beranda">
+                <i class="fa-solid fa-house text-sm pointer-events-none"></i>
             </a>
-            <a href="#couple" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Mempelai" aria-label="Mempelai">
-                <i class="fa-solid fa-heart text-sm"></i>
+            <a href="#couple" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Mempelai" aria-label="Mempelai">
+                <i class="fa-solid fa-heart text-sm pointer-events-none"></i>
             </a>
-            <a href="#events" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Acara" aria-label="Acara">
-                <i class="fa-solid fa-calendar-days text-sm"></i>
+            <a href="#events" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Acara" aria-label="Acara">
+                <i class="fa-solid fa-calendar-days text-sm pointer-events-none"></i>
             </a>
-            <a id="nav-link-video" href="#video-section" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 hidden" title="Video" aria-label="Video">
-                <i class="fa-solid fa-video text-sm"></i>
+            <a id="nav-link-stories" href="#stories" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Cerita" aria-label="Cerita">
+                <i class="fa-solid fa-book-open text-sm pointer-events-none"></i>
             </a>
-            <a id="nav-link-stories" href="#stories" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Cerita" aria-label="Cerita">
-                <i class="fa-solid fa-book-open text-sm"></i>
+            <a id="nav-link-gallery" href="#gallery" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Galeri" aria-label="Galeri">
+                <i class="fa-solid fa-images text-sm pointer-events-none"></i>
             </a>
-            <a id="nav-link-gallery" href="#gallery" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Galeri" aria-label="Galeri">
-                <i class="fa-solid fa-images text-sm"></i>
+            <a id="nav-link-video" href="#video-section" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 hidden cursor-pointer" title="Video" aria-label="Video">
+                <i class="fa-solid fa-video text-sm pointer-events-none"></i>
             </a>
-            <a id="nav-link-gifts" href="#gifts" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Hadiah" aria-label="Hadiah">
-                <i class="fa-solid fa-gift text-sm"></i>
+            <a id="nav-link-gifts" href="#gifts" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Hadiah" aria-label="Hadiah">
+                <i class="fa-solid fa-gift text-sm pointer-events-none"></i>
             </a>
-            <a href="#rsvp" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500" title="Ucapan" aria-label="Ucapan">
-                <i class="fa-solid fa-comments text-sm"></i>
+            <a href="#rsvp" class="nav-item flex items-center justify-center w-10 h-10 hover:text-amberGold-500 cursor-pointer" title="Ucapan" aria-label="Ucapan">
+                <i class="fa-solid fa-comments text-sm pointer-events-none"></i>
             </a>
         </div>
     </nav>
@@ -1719,28 +1719,57 @@
 
             // ScrollSpy Navigation Active Indicator
             function setupScrollSpy() {
-                const navLinks = document.querySelectorAll('#floating-nav .nav-item');
-                const sections = document.querySelectorAll('section[id]');
+                const navLinks = Array.from(document.querySelectorAll('#floating-nav .nav-item'));
+                if (!navLinks.length) return;
 
-                window.addEventListener('scroll', () => {
-                    let current = '';
-                    const scrollPos = window.scrollY + 260;
-
-                    sections.forEach(section => {
-                        const top = section.offsetTop;
-                        const height = section.offsetHeight;
-                        if (scrollPos >= top && scrollPos < top + height) {
-                            current = section.getAttribute('id');
-                        }
-                    });
-
+                const setActive = (id) => {
                     navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${current}`) {
-                            link.classList.add('active');
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                };
+
+                const updateActiveOnScroll = () => {
+                    const visibleSections = navLinks
+                        .map(link => {
+                            const href = link.getAttribute('href') || '';
+                            const id = href.startsWith('#') ? href.slice(1) : '';
+                            const el = id ? document.getElementById(id) : null;
+                            return el && !el.classList.contains('hidden') && window.getComputedStyle(el).display !== 'none' ? el : null;
+                        })
+                        .filter(Boolean);
+
+                    if (!visibleSections.length) return;
+                    const scrollPos = window.scrollY + Math.min(260, window.innerHeight * 0.35);
+                    let current = visibleSections[0].id;
+
+                    visibleSections.forEach(section => {
+                        if (section.offsetTop <= scrollPos) {
+                            current = section.id;
                         }
                     });
-                }, { passive: true });
+
+                    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
+                        current = visibleSections[visibleSections.length - 1].id;
+                    }
+
+                    setActive(current);
+                };
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href') || '';
+                        const id = href.startsWith('#') ? href.slice(1) : '';
+                        const targetEl = id ? document.getElementById(id) : null;
+                        if (targetEl && !targetEl.classList.contains('hidden') && window.getComputedStyle(targetEl).display !== 'none') {
+                            e.preventDefault();
+                            setActive(id);
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+
+                window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+                updateActiveOnScroll();
             }
 
             window.addEventListener('DOMContentLoaded', async () => {
