@@ -270,6 +270,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                         themePath = '/themes/golden-sunset/index.html';
                     } else if (clientTheme === 'minimalist-elegant' || clientTheme === 'minimalist') {
                         themePath = '/themes/minimalist-elegant/index.html';
+                    } else if (clientTheme === 'royal-ivory' || clientTheme === 'royal-ivory-gold') {
+                        themePath = '/themes/royal-ivory/index.html';
+                    } else if (clientTheme === 'alabaster-bronze' || clientTheme === 'minimalis-elegan' || clientTheme === 'sejoli-minimalis-elegan') {
+                        themePath = '/themes/alabaster-bronze/index.html';
                     } else if (clientTheme === 'botanical' || clientTheme === 'modern-botanical') {
                         themePath = '/themes/botanical/index.html';
                     }
@@ -637,7 +641,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 { name: 'Nordic Minimalist (Clean & Elegant)', val: 'nordic-minimalist', icon: 'fas fa-feather-pointed' },
                 { name: 'Royal Emerald & Gold (Luxury Islamic & Modern)', val: 'royal-emerald', icon: 'fas fa-gem' },
                 { name: 'Golden Sunset (Warm Amber Gold & Sand)', val: 'golden-sunset', icon: 'fas fa-sun' },
-                { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' }
+                { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' },
+                { name: 'Royal Ivory & Gold (Luxury Ivory & Gold)', val: 'royal-ivory', icon: 'fas fa-gem' },
+                { name: 'Alabaster Bronze (Editorial Alabaster & Champagne)', val: 'alabaster-bronze', icon: 'fas fa-pen-nib' }
             ];
             const currentTheme = config.theme || 'royal-gold';
             const themeObj = themes.find(t => t.val === currentTheme) || themes[0];

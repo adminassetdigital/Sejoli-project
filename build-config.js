@@ -169,6 +169,8 @@ function createMockSupabaseClient() {
                 'royal-emerald': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'golden-sunset': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'minimalist-elegant': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
+                'royal-ivory': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
+                'alabaster-bronze': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'modern-botanical': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' }
             })}
         ]);
@@ -245,6 +247,22 @@ function createMockSupabaseClient() {
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
                 config: { ...defaultWeddingConfig, theme: 'minimalist-elegant' }
+            },
+            {
+                id: 'inv-client-demo-royal-ivory',
+                slug: 'demo-royal-ivory',
+                password: 'demo',
+                expiry_days: 365,
+                created_at: new Date().toISOString(),
+                config: { ...defaultWeddingConfig, theme: 'royal-ivory' }
+            },
+            {
+                id: 'inv-client-demo-alabaster-bronze',
+                slug: 'demo-alabaster-bronze',
+                password: 'demo',
+                expiry_days: 365,
+                created_at: new Date().toISOString(),
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://www.youtube.com/watch?v=LXb3EKWsInQ', theme: 'alabaster-bronze' }
             }
         ]);
 

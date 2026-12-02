@@ -274,7 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let baseDomain = window.BASE_DOMAIN || hostname.replace('app.', '').replace('www.', '');
             const isLegacyTheme = ['royal-gold', 'floral-light', 'midnight-dark', 'v1'].includes(theme);
-            const themePath = isLegacyTheme ? '/themes/v1/index.html' : `/themes/${theme}/index.html`;
+            const resolvedThemeSlug = theme === 'royal-ivory-gold' ? 'royal-ivory' : ((theme === 'minimalis-elegan' || theme === 'sejoli-minimalis-elegan') ? 'alabaster-bronze' : theme);
+            const themePath = isLegacyTheme ? '/themes/v1/index.html' : `/themes/${resolvedThemeSlug}/index.html`;
             let previewUrl = (isHostingPlatform) ? `${themePath}?u=${item.slug}` : `${window.location.protocol}//${item.slug}.${baseDomain}`;
             if (hostname === 'localhost' || hostname === '127.0.0.1') previewUrl = `${themePath}?u=${item.slug}`;
 
@@ -453,7 +454,9 @@ document.addEventListener('DOMContentLoaded', () => {
             { name: 'Nordic Minimalist (Clean & Elegant)', val: 'nordic-minimalist', icon: 'fas fa-feather-pointed' },
             { name: 'Royal Emerald & Gold (Luxury Islamic & Modern)', val: 'royal-emerald', icon: 'fas fa-gem' },
             { name: 'Golden Sunset (Warm Amber Gold & Sand)', val: 'golden-sunset', icon: 'fas fa-sun' },
-            { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' }
+            { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' },
+            { name: 'Royal Ivory & Gold (Luxury Ivory & Gold)', val: 'royal-ivory', icon: 'fas fa-gem' },
+            { name: 'Alabaster Bronze (Editorial Alabaster & Champagne)', val: 'alabaster-bronze', icon: 'fas fa-pen-nib' }
         ];
 
         wrapper.innerHTML = `
@@ -573,7 +576,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 { id: 'nordic-minimalist', name: 'Nordic Minimalist' },
                 { id: 'royal-emerald', name: 'Royal Emerald & Gold' },
                 { id: 'golden-sunset', name: 'Golden Sunset' },
-                { id: 'minimalist-elegant', name: 'Minimalist Elegant' }
+                { id: 'minimalist-elegant', name: 'Minimalist Elegant' },
+                { id: 'royal-ivory', name: 'Royal Ivory & Gold' },
+                { id: 'alabaster-bronze', name: 'Alabaster Bronze' }
             ];
             tbody.innerHTML = '';
             themes.forEach(t => {

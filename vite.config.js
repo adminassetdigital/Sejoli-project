@@ -43,6 +43,8 @@ export default defineConfig({
         theme_royal_emerald: resolve(__dirname, 'themes/royal-emerald/index.html'),
         theme_golden_sunset: resolve(__dirname, 'themes/golden-sunset/index.html'),
         theme_minimalist_elegant: resolve(__dirname, 'themes/minimalist-elegant/index.html'),
+        theme_royal_ivory: resolve(__dirname, 'themes/royal-ivory/index.html'),
+        theme_alabaster_bronze: resolve(__dirname, 'themes/alabaster-bronze/index.html'),
         ...getThemeInputs(),
       },
     },

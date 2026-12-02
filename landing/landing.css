@@ -304,6 +304,12 @@ body {
 .theme-preview-minimalist-elegant {
     background: radial-gradient(circle at 50% 35%, #26231f 0%, #191714 50%, #0f0e0c 100%);
 }
+.theme-preview-royal-ivory {
+    background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FCF9F2 48%, #EFE2C4 78%, #C59B27 100%);
+}
+.theme-preview-alabaster-bronze {
+    background: radial-gradient(circle at 50% 35%, #FAF8F5 0%, #F3EFEA 55%, #E3DBD0 82%, #8E6D41 100%);
+}
 .theme-preview-botanical {
     background: radial-gradient(circle at 50% 35%, #E2E8E4 0%, #B8C7BE 60%, #8FA295 100%);
 }
@@ -370,6 +376,16 @@ body {
     background: rgba(44, 34, 26, 0.6);
     border: 1px solid rgba(215, 203, 182, 0.45);
     color: #f5f2ed;
+}
+.theme-badge-royal-ivory {
+    background: rgba(154, 116, 24, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.75);
+    color: #FFFDF8;
+}
+.theme-badge-alabaster-bronze {
+    background: rgba(28, 25, 23, 0.85);
+    border: 1px solid rgba(142, 109, 65, 0.55);
+    color: #FAF8F5;
 }
 
 /* --- Phone Mockup Wrapper --- */
@@ -442,6 +458,14 @@ body {
 .theme-preview-minimalist-elegant .phone-mockup {
     border-color: #d7cbb6;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(215, 203, 182, 0.3);
+}
+.theme-preview-royal-ivory .phone-mockup {
+    border-color: #C59B27;
+    box-shadow: 0 12px 28px rgba(44, 34, 20, 0.32), 0 0 20px rgba(197, 155, 39, 0.35);
+}
+.theme-preview-alabaster-bronze .phone-mockup {
+    border-color: #1C1917;
+    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.28), 0 0 18px rgba(142, 109, 65, 0.28);
 }
 
 /* Glass shine overlay */
@@ -530,6 +554,16 @@ body {
 .theme-card:hover .theme-preview-minimalist-elegant .phone-mockup {
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(215, 203, 182, 0.5);
     border-color: #f5f2ed;
+    transform: translateY(-8px) scale(1.06) rotate(-1deg);
+}
+.theme-card:hover .theme-preview-royal-ivory .phone-mockup {
+    box-shadow: 0 24px 50px rgba(44, 34, 20, 0.42), 0 0 30px rgba(212, 175, 55, 0.65);
+    border-color: #FFFDF8;
+    transform: translateY(-8px) scale(1.06) rotate(1deg);
+}
+.theme-card:hover .theme-preview-alabaster-bronze .phone-mockup {
+    box-shadow: 0 24px 50px rgba(28, 25, 23, 0.38), 0 0 26px rgba(142, 109, 65, 0.48);
+    border-color: #8E6D41;
     transform: translateY(-8px) scale(1.06) rotate(-1deg);
 }
 

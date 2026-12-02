@@ -121,6 +121,14 @@ async function initApp(slug) {
             window.location.href = `/themes/minimalist-elegant/${window.location.search || '?u=demo'}`;
             return;
         }
+        if (slug === 'demo10' || slug === 'demo-royal-ivory' || slug === 'demo-royal-ivory-gold') {
+            window.location.href = `/themes/royal-ivory/${window.location.search || '?u=demo'}`;
+            return;
+        }
+        if (slug === 'demo11' || slug === 'demo-alabaster-bronze' || slug === 'demo-minimalis-elegan' || slug === 'demo-sejoli-minimalis-elegan') {
+            window.location.href = `/themes/alabaster-bronze/${window.location.search || '?u=demo'}`;
+            return;
+        }
 
         if (slug === 'demo' || slug === 'demo2' || slug === 'demo3') {
             if (!window.config) throw new Error("Data demo tidak tersedia");
@@ -233,6 +241,16 @@ async function initApp(slug) {
         if (config.theme === 'minimalist-elegant' || config.theme === 'minimalist') {
             const query = window.location.search || (`?u=${encodeURIComponent(slug)}`);
             window.location.href = `/themes/minimalist-elegant/${query}`;
+            return;
+        }
+        if (config.theme === 'royal-ivory' || config.theme === 'royal-ivory-gold') {
+            const query = window.location.search || (`?u=${encodeURIComponent(slug)}`);
+            window.location.href = `/themes/royal-ivory/${query}`;
+            return;
+        }
+        if (config.theme === 'alabaster-bronze' || config.theme === 'minimalis-elegan' || config.theme === 'sejoli-minimalis-elegan') {
+            const query = window.location.search || (`?u=${encodeURIComponent(slug)}`);
+            window.location.href = `/themes/alabaster-bronze/${query}`;
             return;
         }
 

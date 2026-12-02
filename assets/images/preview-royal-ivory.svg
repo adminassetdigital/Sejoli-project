@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 610" width="360" height="610">
+  <defs>
+    <linearGradient id="ivoryGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFA232"/>
+      <stop offset="50%" stop-color="#B58921"/>
+      <stop offset="100%" stop-color="#8A6512"/>
+    </linearGradient>
+    <radialGradient id="alabasterBg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="58%" stop-color="#FCF9F2"/>
+      <stop offset="100%" stop-color="#F2E9D5"/>
+    </radialGradient>
+    <filter id="btnShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22190E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="360" height="610" fill="url(#alabasterBg)"/>
+
+  <!-- Subtle Radial Gold Warmth -->
+  <circle cx="180" cy="245" r="145" fill="#D4AF37" opacity="0.08"/>
+
+  <!-- Delicate Archival Hairline Perimeter -->
+  <rect x="20" y="20" width="320" height="570" fill="none" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.28"/>
+
+  <!-- Top Editorial Subtitle & Vertical Hairline -->
+  <g transform="translate(180, 62)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600" fill="#8A6512" letter-spacing="3.8">THE WEDDING INVITATION</text>
+    <line x1="0" y1="14" x2="0" y2="42" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- Center Monumental Stacked Typography -->
+  <g transform="translate(180, 198)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Bodoni Moda', 'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="500" fill="#22190E" letter-spacing="-1">Nadya</text>
+    <text x="0" y="38" text-anchor="middle" font-family="'Bodoni Moda', 'Cormorant Garamond', Georgia, serif" font-size="30" font-style="italic" font-weight="400" fill="url(#ivoryGoldGrad)">&amp;</text>
+    <text x="0" y="88" text-anchor="middle" font-family="'Bodoni Moda', 'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="500" fill="#22190E" letter-spacing="-1">Arkan</text>
+
+    <!-- Flanking Hairlines + Date -->
+    <line x1="-112" y1="120" x2="-78" y2="120" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.48"/>
+    <text x="0" y="123" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="500" fill="#53432D" letter-spacing="2.6">SABTU, 24 OKT 2026</text>
+    <line x1="78" y1="120" x2="112" y2="120" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.48"/>
+
+    <line x1="-18" y1="152" x2="18" y2="152" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.35"/>
+
+    <!-- Unboxed Guest Addressing -->
+    <text x="0" y="182" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="500" fill="#8A6512" letter-spacing="2.2">KEPADA YTH. BAPAK/IBU/SAUDARA/I</text>
+    <text x="0" y="210" text-anchor="middle" font-family="'Bodoni Moda', 'Cormorant Garamond', Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#22190E">Tamu Undangan</text>
+    <text x="0" y="232" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="#53432D" opacity="0.72">Merupakan kehormatan apabila Anda berkenan hadir</text>
+  </g>
+
+  <!-- Bottom Action Button -->
+  <g transform="translate(75, 510)">
+    <rect width="210" height="44" rx="22" fill="#22190E" stroke="#B58921" stroke-width="0.9" stroke-opacity="0.45" filter="url(#btnShadow)"/>
+    <text x="105" y="26" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="600" fill="#FCF9F2" letter-spacing="2.2">BUKA UNDANGAN</text>
+  </g>
+</svg>
