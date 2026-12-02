@@ -103,35 +103,40 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Ultra-Smooth Editorial Cover Dissolve */
+    /* Ultra-Smooth Editorial Cover Dissolve (matching Minimalist Elegant) */
     #cover-lockscreen {
       height: 100vh;
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 1.8s cubic-bezier(0.7, 0, 0.2, 1),
+                  opacity 1.8s cubic-bezier(0.7, 0, 0.2, 1),
+                  filter 1.8s cubic-bezier(0.7, 0, 0.2, 1);
       will-change: transform, opacity, filter;
-      transform: scale(1);
+      transform: scale(1) translateY(0);
       opacity: 1;
       filter: blur(0px);
     }
 
-    #cover-lockscreen.cover-opened {
-      transform: scale(1.025);
-      opacity: 0;
-      filter: blur(8px);
-      pointer-events: none;
+    #cover-lockscreen.cover-opened,
+    #cover-lockscreen.cover-opening {
+      opacity: 0 !important;
+      transform: scale(1.06) translateY(-25px) !important;
+      filter: blur(10px) !important;
+      transition: transform 1.8s cubic-bezier(0.7, 0, 0.2, 1),
+                  opacity 1.8s cubic-bezier(0.7, 0, 0.2, 1),
+                  filter 1.8s cubic-bezier(0.7, 0, 0.2, 1) !important;
+      pointer-events: none !important;
     }
 
     #cover-lockscreen .cover-stage {
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+      transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1), opacity 1.2s ease;
       will-change: transform, opacity;
     }
 
-    #cover-lockscreen.cover-opened .cover-stage {
-      transform: translateY(-16px);
+    #cover-lockscreen.cover-opened .cover-stage,
+    #cover-lockscreen.cover-opening .cover-stage {
+      transform: translateY(-18px);
       opacity: 0;
     }
 
@@ -333,7 +338,7 @@
   <!-- =========================================================
        FLOATING AUDIO BUTTON (BOTTOM RIGHT)
   ========================================================= -->
-  <div id="floating-audio-container" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 hidden">
+  <div id="floating-audio-container" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 hidden opacity-0 transition-opacity duration-700">
     <button id="floating-audio-btn"
             type="button"
             aria-label="Putar atau Jeda Musik"
@@ -347,7 +352,7 @@
   ========================================================= -->
   <nav id="floating-nav"
        aria-label="Navigasi Undangan"
-       class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] z-40 hidden">
+       class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[420px] z-40 hidden opacity-0 transition-all duration-700">
     <div class="bg-paper/92 backdrop-blur-xl border border-taupe/35 shadow-[0_14px_34px_rgba(34,25,14,0.14)] rounded-full px-3 py-1.5 flex items-center justify-around">
       <a href="#hero" data-nav="hero" title="Beranda" aria-label="Beranda"
          class="nav-item active flex-1 h-10 rounded-full flex items-center justify-center text-charcoal/75 hover:text-bronze">
@@ -1952,10 +1957,11 @@
       const audioContainer = document.getElementById("floating-audio-container");
       const floatingNav = document.getElementById("floating-nav");
 
-      document.body.classList.remove("lock-scroll");
+      if (cover && (cover.classList.contains("cover-opened") || cover.classList.contains("cover-opening"))) {
+        return;
+      }
 
-      if (audioContainer) audioContainer.classList.remove("hidden");
-      if (floatingNav) floatingNav.classList.remove("hidden");
+      document.body.classList.remove("lock-scroll");
 
       if (audio) {
         audio.play().then(() => {
@@ -1968,11 +1974,26 @@
       }
 
       if (cover) {
-        cover.classList.add("cover-opened");
-        setTimeout(() => {
+        cover.classList.add("cover-opened", "cover-opening");
+        let hiddenDone = false;
+        const hideCover = (e) => {
+          if (e && e.target && e.target !== cover) return;
+          if (e && e.propertyName && e.propertyName !== "opacity") return;
+          if (hiddenDone) return;
+          hiddenDone = true;
           cover.style.display = "none";
-        }, 1050);
+        };
+        cover.addEventListener("transitionend", hideCover);
+        setTimeout(() => hideCover(), 1800);
       }
+
+      if (audioContainer) audioContainer.classList.remove("hidden");
+      if (floatingNav) floatingNav.classList.remove("hidden");
+
+      setTimeout(() => {
+        if (audioContainer) audioContainer.classList.remove("opacity-0");
+        if (floatingNav) floatingNav.classList.remove("opacity-0");
+      }, 300);
     }
 
     function updateAudioIcon() {
