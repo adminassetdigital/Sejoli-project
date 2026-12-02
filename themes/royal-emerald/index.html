@@ -872,13 +872,13 @@
       </section>
 
       <!-- ========================================================== -->
-      <!-- SECTION 7: VIDEO PREWEDDING (#video-section)               -->
+      <!-- SECTION 7: VIDEO KEBAHAGIAAN (#video-section)              -->
       <!-- ========================================================== -->
       <section id="video-section" class="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fcfbf7]">
         <div class="max-w-4xl mx-auto text-center">
           <div class="mb-8 max-w-xl mx-auto">
-            <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Sinematik Cinta</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950 mt-1">Video Prewedding</h2>
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Dokumentasi</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950 mt-1">Video Kebahagiaan</h2>
             <p class="text-xs sm:text-sm text-stone-600 mt-2">Cuplikan kisah dan tawa yang menyatukan hati kami</p>
             <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-4"></div>
           </div>
@@ -889,7 +889,7 @@
               id="video-iframe"
               class="w-full h-full"
               src=""
-              title="Video Prewedding"
+              title="Video Kebahagiaan Mempelai"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
@@ -1152,7 +1152,7 @@
           tiktok: ""
         },
         heroPhoto: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
-        youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        youtubeUrl: "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ",
         quotes: "Cinta sejati bukan sekadar menemukan seseorang yang tepat untuk hidup bersama, melainkan memilih untuk terus saling menjaga, memahami, dan bertumbuh bersama sepanjang waktu.",
         events: [
           {
@@ -1236,13 +1236,32 @@
         if (!url || typeof url !== 'string' || !url.trim()) return null;
         const cleanUrl = url.trim();
         if (cleanUrl === '-' || cleanUrl.toLowerCase() === 'none' || cleanUrl.toLowerCase() === 'null') return null;
-        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-        const match = cleanUrl.match(regExp);
-        if (match && match[2].length === 11) {
-          return match[2];
-        }
         if (/^[a-zA-Z0-9_-]{11}$/.test(cleanUrl)) {
           return cleanUrl;
+        }
+
+        try {
+          const candidate = /^https?:\/\//i.test(cleanUrl) ? cleanUrl : `https://${cleanUrl}`;
+          const parsed = new URL(candidate);
+          const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+          if (host === 'youtu.be') {
+            const id = parsed.pathname.split('/').filter(Boolean)[0] || '';
+            if (/^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+          }
+          if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+            const vParam = parsed.searchParams.get('v');
+            if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
+            const segments = parsed.pathname.split('/').filter(Boolean);
+            if (segments.length >= 2 && ['embed', 'shorts', 'live', 'v'].includes(segments[0])) {
+              return /^[a-zA-Z0-9_-]{11}$/.test(segments[1]) ? segments[1] : null;
+            }
+          }
+        } catch (_) {}
+
+        const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|shorts\/|live\/|watch\?v=|\&v=)([a-zA-Z0-9_-]{11}).*/;
+        const match = cleanUrl.match(regExp);
+        if (match && match[2]) {
+          return match[2];
         }
         return null;
       }
@@ -1426,7 +1445,15 @@
           date: source.date || source.countdownDate || source.weddingDate || DEMO_CONFIG.date,
           audioUrl: source.audioUrl || source.backgroundMusic || source.music || DEMO_CONFIG.audioUrl,
           heroPhoto: source.heroPhoto || source.coverImage || source.overlayImage || DEMO_CONFIG.heroPhoto,
-          youtubeUrl: source.youtubeUrl !== undefined ? source.youtubeUrl : DEMO_CONFIG.youtubeUrl,
+          youtubeUrl: (() => {
+            const rawYoutubeCandidate = source.youtubeUrl !== undefined
+              ? source.youtubeUrl
+              : (source.videoUrl !== undefined ? source.videoUrl : DEMO_CONFIG.youtubeUrl);
+            const rawYoutube = String(rawYoutubeCandidate || '').trim();
+            const isPlaceholderYoutube = /youtu\.be\/contoh|youtube\.com\/.*contoh|xxxxx/i.test(rawYoutube);
+            if (['-', 'none', 'null'].includes(rawYoutube.toLowerCase())) return '';
+            return isPlaceholderYoutube ? DEMO_CONFIG.youtubeUrl : rawYoutube;
+          })(),
           coverSubheading: source.coverSubheading || source.subheading || "The Wedding Celebration",
           quotes: source.quotes || DEMO_CONFIG.quotes,
           groom: normalizedGroom,
@@ -1639,7 +1666,7 @@
           if (navLinkGallery) navLinkGallery.style.display = 'none';
         }
 
-        // Video Prewedding (Zero Gap Rule)
+        // Video Kebahagiaan (Zero Gap Rule)
         const videoSection = document.getElementById('video-section');
         const videoIframe = document.getElementById('video-iframe');
         const navLinkVideo = document.getElementById('nav-link-video');
@@ -1650,6 +1677,7 @@
           videoSection.style.display = 'block';
           if (navLinkVideo) navLinkVideo.style.display = 'flex';
         } else {
+          if (videoIframe) videoIframe.src = '';
           if (videoSection) videoSection.style.display = 'none';
           if (navLinkVideo) navLinkVideo.style.display = 'none';
         }

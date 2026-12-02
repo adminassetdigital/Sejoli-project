@@ -126,7 +126,7 @@ function createMockSupabaseClient() {
                 }
             ],
             whatsappNumber: "628123456789",
-            youtubeUrl: "https://youtu.be/Contoh",
+            youtubeUrl: "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ",
             coverImage: "https://i.ibb.co.com/DHc2VzZz/gallery2.jpg",
             quotes: "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.” (QS. Ar-Rum: 21)",
             theme: "royal-gold"
@@ -208,7 +208,7 @@ function createMockSupabaseClient() {
                 password: 'demo',
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
-                config: { ...defaultWeddingConfig, theme: 'royal-emerald' }
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'royal-emerald' }
             },
             {
                 id: 'inv-client-demo-golden-sunset',
@@ -216,7 +216,7 @@ function createMockSupabaseClient() {
                 password: 'demo',
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
-                config: { ...defaultWeddingConfig, theme: 'golden-sunset' }
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'golden-sunset' }
             },
             {
                 id: 'inv-client-demo-minimalist-elegant',
@@ -224,7 +224,7 @@ function createMockSupabaseClient() {
                 password: 'demo',
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
-                config: { ...defaultWeddingConfig, theme: 'minimalist-elegant' }
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'minimalist-elegant' }
             },
             {
                 id: 'inv-client-demo-royal-ivory',
@@ -232,7 +232,7 @@ function createMockSupabaseClient() {
                 password: 'demo',
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
-                config: { ...defaultWeddingConfig, theme: 'royal-ivory' }
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'royal-ivory' }
             },
             {
                 id: 'inv-client-demo-alabaster-bronze',
@@ -240,7 +240,7 @@ function createMockSupabaseClient() {
                 password: 'demo',
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
-                config: { ...defaultWeddingConfig, youtubeUrl: 'https://www.youtube.com/watch?v=LXb3EKWsInQ', theme: 'alabaster-bronze' }
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'alabaster-bronze' }
             }
         ]);
 

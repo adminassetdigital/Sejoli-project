@@ -412,13 +412,14 @@
         <section id="video-section" class="py-20 px-6 sm:px-12 bg-neutraltone-900/50 border-y border-champagne-300/10">
             <div class="max-w-3xl mx-auto">
                 <div class="text-center mb-10">
-                    <span class="text-[10px] font-sans uppercase tracking-[0.3em] text-champagne-300 block mb-2 font-light">Momen Indah</span>
+                    <span class="text-[10px] font-sans uppercase tracking-[0.3em] text-champagne-300 block mb-2 font-light">Dokumentasi</span>
                     <h2 class="font-serif text-3xl italic font-normal text-neutraltone-50">Video Kebahagiaan</h2>
+                    <p class="text-xs text-neutraltone-400 mt-2 font-light">Cuplikan kisah dan tawa yang menyatukan hati kami</p>
                     <div class="w-12 h-px bg-champagne-300/40 mx-auto mt-4"></div>
                 </div>
 
                 <div class="relative w-full aspect-video rounded-2xl overflow-hidden glass-card border border-champagne-300/20 shadow-2xl">
-                    <iframe id="video-iframe" class="w-full h-full" src="" title="Prewedding Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe id="video-iframe" class="w-full h-full" src="" title="Video Kebahagiaan Mempelai" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
@@ -593,7 +594,7 @@
             },
             eventDate: "2026-10-24T09:00:00",
             coverPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80",
-            youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            youtubeUrl: "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ",
             quotes: "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.",
             audioUrl: "https://www.dropbox.com/scl/fi/pbtl6lwtv07kxgmdd0gnu/music.mp3?rlkey=u1xr764r3lumkbdl5ds2zt2ex&st=8f6aeui9&raw=1",
             events: [
@@ -700,10 +701,32 @@
         /* 3. YOUTUBE VIDEO ID EXTRACTION HELPER                                     */
         /* -------------------------------------------------------------------------- */
         function extractYouTubeId(url) {
-            if (!url) return null;
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : (url.length === 11 ? url : null);
+            if (!url || typeof url !== 'string') return null;
+            const trimmed = url.trim();
+            if (!trimmed || trimmed === '-' || trimmed.toLowerCase() === 'none' || trimmed.toLowerCase() === 'null') return null;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+            try {
+                const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+                const parsed = new URL(candidate);
+                const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+                if (host === 'youtu.be') {
+                    const id = parsed.pathname.split('/').filter(Boolean)[0] || '';
+                    if (/^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+                }
+                if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+                    const vParam = parsed.searchParams.get('v');
+                    if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
+                    const segments = parsed.pathname.split('/').filter(Boolean);
+                    if (segments.length >= 2 && ['embed', 'shorts', 'live', 'v'].includes(segments[0])) {
+                        return /^[a-zA-Z0-9_-]{11}$/.test(segments[1]) ? segments[1] : null;
+                    }
+                }
+            } catch (_) {}
+
+            const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|shorts\/|live\/|watch\?v=|\&v=)([a-zA-Z0-9_-]{11}).*/;
+            const match = trimmed.match(regExp);
+            return match && match[2] ? match[2] : null;
         }
 
         /* -------------------------------------------------------------------------- */
@@ -859,12 +882,21 @@
                 accountHolder: g.accountHolder || g.holder || g.accName || ''
             }));
 
+            const rawYoutubeCandidate = src.youtubeUrl !== undefined
+                ? src.youtubeUrl
+                : (src.videoUrl !== undefined ? src.videoUrl : DEMO_CONFIG.youtubeUrl);
+            const rawYoutube = String(rawYoutubeCandidate || '').trim();
+            const isPlaceholderYoutube = /youtu\.be\/contoh|youtube\.com\/.*contoh|xxxxx/i.test(rawYoutube);
+            const normalizedYoutubeUrl = ['-', 'none', 'null'].includes(rawYoutube.toLowerCase())
+                ? ''
+                : (isPlaceholderYoutube ? DEMO_CONFIG.youtubeUrl : rawYoutube);
+
             return {
                 groom,
                 bride,
                 eventDate: src.eventDate || src.countdownDate || src.date || src.weddingDate || DEMO_CONFIG.eventDate,
                 coverPhoto: src.coverPhoto || src.heroPhoto || src.coverImage || DEMO_CONFIG.coverPhoto,
-                youtubeUrl: src.youtubeUrl !== undefined ? src.youtubeUrl : DEMO_CONFIG.youtubeUrl,
+                youtubeUrl: normalizedYoutubeUrl,
                 quotes: src.quotes || DEMO_CONFIG.quotes,
                 audioUrl: src.audioUrl || src.music || src.backgroundMusic || DEMO_CONFIG.audioUrl,
                 events: normalizedEvents.length ? normalizedEvents : DEMO_CONFIG.events,
@@ -989,13 +1021,15 @@
             const videoId = extractYouTubeId(data.youtubeUrl);
             const videoSection = document.getElementById('video-section');
             const navVideoLink = document.getElementById('nav-link-video');
-            
+            const videoIframe = document.getElementById('video-iframe');
+
             if (videoId && data.youtubeUrl !== '-') {
-                document.getElementById('video-iframe').src = `https://www.youtube.com/embed/${videoId}?rel=0`;
-                videoSection.style.display = 'block';
+                if (videoIframe) videoIframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+                if (videoSection) videoSection.style.display = 'block';
                 if (navVideoLink) navVideoLink.style.display = 'block';
             } else {
-                videoSection.style.display = 'none';
+                if (videoIframe) videoIframe.src = '';
+                if (videoSection) videoSection.style.display = 'none';
                 if (navVideoLink) navVideoLink.style.display = 'none';
             }
 

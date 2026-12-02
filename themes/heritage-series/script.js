@@ -74,6 +74,7 @@ async function initHeritageApp(slug) {
             const c = window.config || {};
             configData = {
                 ...c,
+                youtubeUrl: c.youtubeUrl || "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ",
                 theme: 'heritage-series',
                 couple: {
                     groom: {

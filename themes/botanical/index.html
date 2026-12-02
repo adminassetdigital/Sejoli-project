@@ -620,8 +620,8 @@
                 if (isDemoMode) {
                     if (window.config) {
                         dataConfig = { ...window.config };
-                        if (!dataConfig.youtubeUrl || dataConfig.youtubeUrl.includes('XXXXX')) {
-                            dataConfig.youtubeUrl = "https://www.youtube.com/watch?v=kY3gu5qD2_4";
+                        if (!dataConfig.youtubeUrl || dataConfig.youtubeUrl.includes('XXXXX') || dataConfig.youtubeUrl.toLowerCase().includes('contoh')) {
+                            dataConfig.youtubeUrl = "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ";
                         }
                     } else {
                         dataConfig = getFallbackBotanicalConfig();
@@ -753,7 +753,7 @@
                     }
                 ],
                 music: "https://www.dropbox.com/scl/fi/pbtl6lwtv07kxgmdd0gnu/music.mp3?rlkey=u1xr764r3lumkbdl5ds2zt2ex&st=8f6aeui9&raw=1",
-                youtubeUrl: "https://www.youtube.com/watch?v=kY3gu5qD2_4"
+                youtubeUrl: "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ"
             };
         }
 

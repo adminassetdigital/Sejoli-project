@@ -98,7 +98,7 @@ const config = {
         }
     ],
     "whatsappNumber": "628123456789",
-    "youtubeUrl": "https://youtu.be/Contoh",
+    "youtubeUrl": "https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ",
     "coverImage": "https://i.ibb.co.com/DHc2VzZz/gallery2.jpg",
     "quotes": "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.” (QS. Ar-Rum: 21)"
 };
