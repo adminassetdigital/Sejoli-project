@@ -9,10 +9,10 @@
   <meta id="meta-og-title" property="og:title" content="The Wedding of Nadya &amp; Arkan | Royal Ivory &amp; Gold" />
   <meta property="og:description" content="Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir memberikan doa restu." />
 
-  <!-- Google Fonts: Bodoni Moda (Editorial Display Serif) + Plus Jakarta Sans (Clean Modern Sans) -->
+  <!-- Google Fonts: Playfair Display (Editorial Luxury Serif) + DM Sans (Refined Modern Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
   <!-- FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -35,8 +35,8 @@
             charcoal: '#53432D'
           },
           fontFamily: {
-            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
           }
         }
       }
@@ -69,7 +69,7 @@
       overflow-x: hidden;
       background-color: var(--ri-alabaster);
       color: var(--ri-espresso);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'DM Sans', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -81,7 +81,7 @@
 
     /* Editorial Typographic Helpers */
     .editorial-display {
-      font-family: 'Bodoni Moda', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       text-wrap: balance;
       overflow: visible;
     }
@@ -137,14 +137,14 @@
 
     /* Fluid Typographic Scale for Cover */
     .cover-name-fluid {
-      font-size: clamp(2.75rem, 7.6vh, 5.5rem);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.5rem, 7.2vh, 4.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
     }
 
     @media (max-height: 670px) {
       .cover-name-fluid {
-        font-size: clamp(2.25rem, 6.4vh, 3.6rem);
+        font-size: clamp(2.1rem, 6vh, 3.25rem);
       }
       .cover-hide-short {
         display: none !important;
@@ -285,46 +285,49 @@
       <div class="w-px h-6 sm:h-8 bg-taupe/40 mt-3.5 cover-hide-short" aria-hidden="true"></div>
     </div>
 
-    <!-- Center Monumental Typographic Composition -->
+    <!-- Center Monumental Typographic Composition & Centered CTA -->
     <div class="cover-stage relative z-10 my-auto max-w-2xl w-full flex flex-col items-center py-2">
       <h1 id="cover-couple-names" class="editorial-display cover-name-fluid font-medium text-espresso">
         <span class="block">Nadya</span>
-        <span class="block italic font-normal text-gold-ink text-[0.52em] my-1 sm:my-1.5 tracking-normal">&amp;</span>
+        <span class="block italic font-normal text-gold-ink text-[0.52em] my-0.5 sm:my-1 tracking-normal">&amp;</span>
         <span class="block">Arkan</span>
       </h1>
 
-      <div class="mt-5 sm:mt-6 flex items-center justify-center gap-3.5 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-charcoal font-medium">
+      <div class="mt-4 sm:mt-5 flex items-center justify-center gap-3.5 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-charcoal font-medium">
         <span class="w-6 sm:w-8 h-px bg-taupe/45" aria-hidden="true"></span>
         <span id="cover-date-text" class="tabular-nums-strict">Sabtu, 24 Oktober 2026</span>
         <span class="w-6 sm:w-8 h-px bg-taupe/45" aria-hidden="true"></span>
       </div>
 
-      <div class="w-10 h-px bg-taupe/30 my-5 sm:my-7 cover-hide-short" aria-hidden="true"></div>
+      <div class="w-10 h-px bg-taupe/30 my-4 sm:my-6 cover-hide-short" aria-hidden="true"></div>
 
       <!-- Unboxed Clean Editorial Guest Addressing -->
-      <div class="w-full max-w-sm mx-auto">
+      <div class="w-full max-w-sm mx-auto mt-3 sm:mt-0">
         <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-bronze font-medium">
           Kepada Yth. Bapak/Ibu/Saudara/i
         </p>
-        <p id="guest-name-cover" class="editorial-display italic text-2xl sm:text-[2.1rem] font-medium text-espresso mt-1.5 leading-snug break-words">
+        <p id="guest-name-cover" class="editorial-display italic text-2xl sm:text-[2.05rem] font-medium text-espresso mt-1.5 py-0.5 leading-snug break-words">
           Tamu Undangan
         </p>
         <p class="text-[11px] text-charcoal/70 mt-2 leading-relaxed cover-hide-short">
           Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.
         </p>
       </div>
+
+      <!-- Centered Action CTA -->
+      <div class="mt-6 sm:mt-8 w-full max-w-md flex flex-col items-center">
+        <button id="btn-open-invitation"
+                type="button"
+                class="group min-h-[44px] py-3 px-7 sm:px-9 rounded-full bg-espresso text-alabaster border border-taupe/40 text-xs uppercase tracking-[0.22em] font-semibold shadow-[0_14px_30px_-10px_rgba(34,25,14,0.35)] hover:bg-charcoal active:scale-[0.98] transition-all duration-200 inline-flex items-center justify-center gap-3 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taupe">
+          <i class="fa-solid fa-envelope-open text-[11px] text-goldlight"></i>
+          <span>Buka Undangan</span>
+          <i class="fa-solid fa-arrow-right text-[11px] text-goldlight/85 transition-transform duration-200 group-hover:translate-x-0.5"></i>
+        </button>
+      </div>
     </div>
 
-    <!-- Bottom Action CTA -->
-    <div class="cover-stage relative z-10 w-full max-w-md flex flex-col items-center pb-2">
-      <button id="btn-open-invitation"
-              type="button"
-              class="group min-h-[46px] py-3 px-9 rounded-full bg-espresso text-alabaster border border-taupe/40 text-xs uppercase tracking-[0.22em] font-semibold shadow-[0_14px_30px_-10px_rgba(34,25,14,0.35)] hover:bg-charcoal active:scale-[0.98] transition-all duration-200 inline-flex items-center justify-center gap-3 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taupe">
-        <i class="fa-solid fa-envelope-open text-[11px] text-goldlight"></i>
-        <span>Buka Undangan</span>
-        <i class="fa-solid fa-arrow-right text-[11px] text-goldlight/85 transition-transform duration-200 group-hover:translate-x-0.5"></i>
-      </button>
-    </div>
+    <!-- Bottom Optical Spacer -->
+    <div class="cover-stage relative z-10 h-2 sm:h-4" aria-hidden="true"></div>
   </section>
 
   <!-- =========================================================
