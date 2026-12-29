@@ -271,306 +271,265 @@ body {
     border-color: var(--gold);
 }
 .theme-preview {
-    height: 250px;
+    height: 222px;
     position: relative;
     overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    perspective: 800px;
+    display: flex;
+    align-items: stretch;
+    background: var(--cp-bg, #1a1410);
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .theme-preview-royal {
-    background: radial-gradient(circle at 50% 35%, #2d1e12 0%, #1a120b 60%, #0d0805 100%);
+    --cp-bg: #19120b;
+    --cp-bg-fade: rgba(25, 18, 11, 0.82);
+    --cp-kicker: #d6b46c;
+    --cp-title: #f8efda;
+    --cp-date: #c8b89b;
+    --cp-btn-bg: #c59a38;
+    --cp-btn-text: #181008;
+    --cp-ornament: #d6b46c;
 }
 .theme-preview-floral {
-    background: radial-gradient(circle at 50% 35%, #fbf5ee 0%, #ecdcc9 60%, #dfcbb5 100%);
+    --cp-bg: #f7f2ea;
+    --cp-bg-fade: rgba(247, 242, 234, 0.86);
+    --cp-kicker: #7c5638;
+    --cp-title: #3c281b;
+    --cp-date: #6b5645;
+    --cp-btn-bg: #7b5233;
+    --cp-btn-text: #fffaf4;
+    --cp-ornament: #8b5e3c;
 }
 .theme-preview-midnight {
-    background: radial-gradient(circle at 50% 35%, #162947 0%, #0a1628 60%, #050b14 100%);
+    --cp-bg: #0c1724;
+    --cp-bg-fade: rgba(12, 23, 36, 0.84);
+    --cp-kicker: #7ec8e3;
+    --cp-title: #f0f7fc;
+    --cp-date: #a7bdd0;
+    --cp-btn-bg: #2387a6;
+    --cp-btn-text: #ffffff;
+    --cp-ornament: #7ec8e3;
 }
 .theme-preview-heritage {
-    background: radial-gradient(circle at 50% 35%, #5C4A3D 0%, #2C2A29 60%, #1a1817 100%);
+    --cp-bg: #201a16;
+    --cp-bg-fade: rgba(32, 26, 22, 0.84);
+    --cp-kicker: #d4ae6a;
+    --cp-title: #faf3e6;
+    --cp-date: #c7b9a4;
+    --cp-btn-bg: #b38b4d;
+    --cp-btn-text: #1b1510;
+    --cp-ornament: #d4ae6a;
 }
 .theme-preview-velvet {
-    background: radial-gradient(circle at 50% 35%, #0f1c38 0%, #070e1e 60%, #03060d 100%);
+    --cp-bg: #0b1426;
+    --cp-bg-fade: rgba(11, 20, 38, 0.86);
+    --cp-kicker: #e5cb85;
+    --cp-title: #fbf4e1;
+    --cp-date: #b7c0d1;
+    --cp-btn-bg: #d4af37;
+    --cp-btn-text: #0b1426;
+    --cp-ornament: #e5cb85;
 }
 .theme-preview-nordic {
-    background: radial-gradient(circle at 50% 35%, #F4F4F2 0%, #E5E5E2 60%, #D4D4CE 100%);
+    --cp-bg: #f4f3ef;
+    --cp-bg-fade: rgba(244, 243, 239, 0.86);
+    --cp-kicker: #52525b;
+    --cp-title: #18181b;
+    --cp-date: #52525b;
+    --cp-btn-bg: #27272a;
+    --cp-btn-text: #ffffff;
+    --cp-ornament: #52525b;
 }
 .theme-preview-emerald {
-    background: radial-gradient(circle at 50% 35%, #0a3d30 0%, #062c22 60%, #031a14 100%);
+    --cp-bg: #06281f;
+    --cp-bg-fade: rgba(6, 40, 31, 0.84);
+    --cp-kicker: #e2c483;
+    --cp-title: #faf4e4;
+    --cp-date: #bdd1c8;
+    --cp-btn-bg: #dfbe7e;
+    --cp-btn-text: #05221a;
+    --cp-ornament: #e2c483;
 }
 .theme-preview-golden-sunset {
-    background: radial-gradient(circle at 50% 35%, #FFF6EB 0%, #F7EEDD 40%, #EEDAA8 70%, #C78326 100%);
+    --cp-bg: #f6eee1;
+    --cp-bg-fade: rgba(246, 238, 225, 0.88);
+    --cp-kicker: #8c5218;
+    --cp-title: #3a220e;
+    --cp-date: #6e4e32;
+    --cp-btn-bg: #b87320;
+    --cp-btn-text: #fffbf4;
+    --cp-ornament: #a4631b;
 }
 .theme-preview-minimalist-elegant {
-    background: radial-gradient(circle at 50% 35%, #26231f 0%, #191714 50%, #0f0e0c 100%);
+    --cp-bg: #181614;
+    --cp-bg-fade: rgba(24, 22, 20, 0.86);
+    --cp-kicker: #c8bca6;
+    --cp-title: #f7f4ee;
+    --cp-date: #b8afa0;
+    --cp-btn-bg: #d7cbb6;
+    --cp-btn-text: #181614;
+    --cp-ornament: #d7cbb6;
 }
 .theme-preview-royal-ivory {
-    background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FCF9F2 48%, #EFE2C4 78%, #C59B27 100%);
+    --cp-bg: #fbf7ee;
+    --cp-bg-fade: rgba(251, 247, 238, 0.88);
+    --cp-kicker: #8c6a1b;
+    --cp-title: #2c2214;
+    --cp-date: #63533b;
+    --cp-btn-bg: #a98120;
+    --cp-btn-text: #fffdf8;
+    --cp-ornament: #b08823;
 }
 .theme-preview-alabaster-bronze {
-    background: radial-gradient(circle at 50% 35%, #FAF8F5 0%, #F3EFEA 55%, #E3DBD0 82%, #8E6D41 100%);
-}
-.theme-preview-botanical {
-    background: radial-gradient(circle at 50% 35%, #E2E8E4 0%, #B8C7BE 60%, #8FA295 100%);
+    --cp-bg: #f4f1ec;
+    --cp-bg-fade: rgba(244, 241, 236, 0.88);
+    --cp-kicker: #6e583b;
+    --cp-title: #1c1917;
+    --cp-date: #57534e;
+    --cp-btn-bg: #2c2623;
+    --cp-btn-text: #faf8f5;
+    --cp-ornament: #8e6d41;
 }
 
-/* Category Badge on Preview */
-.theme-badge {
+/* Split Cover Preview Layout */
+.cover-preview-media {
     position: absolute;
-    top: 14px;
-    right: 14px;
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    padding: 4px 10px;
-    border-radius: 99px;
-    backdrop-filter: blur(8px);
-    z-index: 10;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-.theme-badge-royal {
-    background: rgba(184, 134, 11, 0.2);
-    border: 1px solid rgba(184, 134, 11, 0.4);
-    color: #e2b34a;
-}
-.theme-badge-floral {
-    background: rgba(212, 163, 115, 0.25);
-    border: 1px solid rgba(212, 163, 115, 0.5);
-    color: #8b5d33;
-}
-.theme-badge-midnight {
-    background: rgba(58, 143, 183, 0.2);
-    border: 1px solid rgba(58, 143, 183, 0.4);
-    color: #64b5f6;
-}
-.theme-badge-heritage {
-    background: rgba(179, 139, 77, 0.25);
-    border: 1px solid rgba(179, 139, 77, 0.45);
-    color: #dfba79;
-}
-.theme-badge-velvet {
-    background: rgba(212, 175, 55, 0.2);
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    color: #f5ecd1;
-}
-.theme-badge-nordic {
-    background: rgba(24, 24, 27, 0.12);
-    border: 1px solid rgba(24, 24, 27, 0.28);
-    color: #18181b;
-}
-.theme-badge-emerald {
-    background: rgba(16, 101, 81, 0.45);
-    border: 1px solid rgba(223, 190, 126, 0.6);
-    color: #fae3ad;
-}
-.theme-badge-golden-sunset {
-    background: rgba(199, 131, 38, 0.45);
-    border: 1px solid rgba(217, 161, 67, 0.7);
-    color: #FAF5EE;
-}
-.theme-badge-minimalist-elegant {
-    background: rgba(44, 34, 26, 0.6);
-    border: 1px solid rgba(215, 203, 182, 0.45);
-    color: #f5f2ed;
-}
-.theme-badge-royal-ivory {
-    background: rgba(154, 116, 24, 0.78);
-    border: 1px solid rgba(212, 175, 55, 0.75);
-    color: #FFFDF8;
-}
-.theme-badge-alabaster-bronze {
-    background: rgba(28, 25, 23, 0.85);
-    border: 1px solid rgba(142, 109, 65, 0.55);
-    color: #FAF8F5;
-}
-
-/* --- Phone Mockup Wrapper --- */
-.phone-mockup {
-    width: 126px;
-    height: 215px;
-    border: 3.5px solid #1c1510;
-    border-radius: 20px;
-    background: #000;
-    box-shadow: 0 14px 30px rgba(0,0,0,0.65);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56%;
     overflow: hidden;
-    position: relative;
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    z-index: 1;
 }
-
-/* Phone top speaker/camera notch */
-.phone-notch {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 36px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 99px;
-    z-index: 5;
-    pointer-events: none;
-}
-
-/* Specific borders for phone mockup depending on the theme color */
-.theme-preview-royal .phone-mockup {
-    border-color: #3d2b17;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.7), 0 0 15px rgba(184, 134, 11, 0.2);
-}
-.theme-preview-floral .phone-mockup {
-    border-color: #cbb998;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.25), 0 0 15px rgba(212, 163, 115, 0.2);
-}
-.theme-preview-midnight .phone-mockup {
-    border-color: #1a2f4d;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.7), 0 0 15px rgba(58, 143, 183, 0.25);
-}
-.theme-preview-heritage .phone-mockup {
-    border-color: #B38B4D;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.7), 0 0 15px rgba(179, 139, 77, 0.3);
-}
-.theme-preview-velvet .phone-mockup {
-    border-color: #d4af37;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.3);
-}
-.theme-preview-nordic .phone-mockup {
-    border-color: #27272a;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.18), 0 0 15px rgba(212, 212, 206, 0.5);
-}
-.theme-preview-botanical .phone-mockup {
-    border-color: #9EACA2;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 10px rgba(158, 172, 162, 0.3);
-}
-.theme-preview-emerald .phone-mockup {
-    border-color: #dfbe7e;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.85), 0 0 20px rgba(223, 190, 126, 0.4);
-}
-.theme-preview-golden-sunset .phone-mockup {
-    border-color: #D9A143;
-    box-shadow: 0 12px 28px rgba(90, 47, 17, 0.45), 0 0 20px rgba(217, 161, 67, 0.35);
-}
-.theme-preview-minimalist-elegant .phone-mockup {
-    border-color: #d7cbb6;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(215, 203, 182, 0.3);
-}
-.theme-preview-royal-ivory .phone-mockup {
-    border-color: #C59B27;
-    box-shadow: 0 12px 28px rgba(44, 34, 20, 0.32), 0 0 20px rgba(197, 155, 39, 0.35);
-}
-.theme-preview-alabaster-bronze .phone-mockup {
-    border-color: #1C1917;
-    box-shadow: 0 12px 28px rgba(28, 25, 23, 0.28), 0 0 18px rgba(142, 109, 65, 0.28);
-}
-
-/* Glass shine overlay */
-.phone-mockup::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 65%);
-    pointer-events: none;
-    z-index: 3;
-}
-
-.phone-screen {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.phone-screen img {
+.cover-preview-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 22%;
     display: block;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cover-preview-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        var(--cp-bg) 0%,
+        var(--cp-bg-fade) 20%,
+        transparent 55%
+    );
+    pointer-events: none;
+}
+.theme-preview-velvet .cover-preview-media img {
+    filter: saturate(0.82) brightness(0.9) hue-rotate(-6deg);
+}
+.theme-preview-golden-sunset .cover-preview-media img {
+    filter: sepia(0.22) saturate(1.12) brightness(0.98);
+}
+.theme-preview-minimalist-elegant .cover-preview-media img {
+    filter: saturate(0.32) sepia(0.16) brightness(0.88);
+}
+.theme-preview-royal-ivory .cover-preview-media img {
+    filter: sepia(0.1) saturate(0.92) brightness(1.02);
+}
+.theme-preview-alabaster-bronze .cover-preview-media img {
+    filter: saturate(0.62) sepia(0.12) contrast(0.98);
+}
+.theme-card:hover .cover-preview-media img {
+    transform: scale(1.045);
 }
 
-/* Micro-interaction on theme-card hover */
-.theme-card:hover .phone-mockup {
-    transform: translateY(-8px) scale(1.06) rotate(1deg);
+.cover-preview-content {
+    position: relative;
+    z-index: 2;
+    width: 64%;
+    height: 100%;
+    padding: 18px 8px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+}
+.cover-preview-top {
+    width: 100%;
+}
+.cover-preview-ornament {
+    width: 18px;
+    height: 18px;
+    color: var(--cp-ornament);
+    display: block;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+.cover-preview-kicker {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cp-kicker);
+    line-height: 1.2;
+}
+.cover-preview-couple {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.48rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--cp-title);
+    margin-top: 6px;
+    white-space: nowrap;
+}
+.cover-preview-couple.font-parisienne {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(1.36rem, 2vw, 1.7rem);
+}
+.cover-preview-couple.font-cormorant {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.8vw, 1.54rem);
+    letter-spacing: 0.01em;
+}
+.cover-preview-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.cover-preview-date {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.67rem;
+    font-weight: 500;
+    color: var(--cp-date);
+    letter-spacing: 0.01em;
+}
+.cover-preview-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--cp-btn-bg);
+    color: var(--cp-btn-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    white-space: nowrap;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-card:hover .cover-preview-btn {
+    transform: translateY(-1px);
+}
+.theme-preview:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: -2px;
 }
 
-.theme-card:hover .theme-preview-royal .phone-mockup {
-    box-shadow: 0 22px 45px rgba(0,0,0,0.85), 0 0 25px rgba(184, 134, 11, 0.5);
-    border-color: var(--gold);
-}
-
-.theme-card:hover .theme-preview-floral .phone-mockup {
-    box-shadow: 0 18px 40px rgba(0,0,0,0.35), 0 0 22px rgba(212, 163, 115, 0.4);
-    border-color: #b59873;
-    transform: translateY(-8px) scale(1.06) rotate(-1deg);
-}
-
-.theme-card:hover .theme-preview-midnight .phone-mockup {
-    box-shadow: 0 22px 45px rgba(0,0,0,0.85), 0 0 25px rgba(58, 143, 183, 0.6);
-    border-color: #4fa8d3;
-}
-
-.theme-card:hover .theme-preview-heritage .phone-mockup {
-    box-shadow: 0 22px 45px rgba(0,0,0,0.85), 0 0 25px rgba(179, 139, 77, 0.5);
-    border-color: #dfba79;
-}
-
-.theme-card:hover .theme-preview-velvet .phone-mockup {
-    box-shadow: 0 24px 50px rgba(0,0,0,0.9), 0 0 30px rgba(212, 175, 55, 0.65);
-    border-color: #f3d778;
-}
-
-.theme-card:hover .theme-preview-nordic .phone-mockup {
-    box-shadow: 0 22px 45px rgba(0,0,0,0.25), 0 0 25px rgba(39, 39, 42, 0.25);
-    border-color: #09090b;
-}
-
-.theme-card:hover .theme-preview-botanical .phone-mockup {
-    box-shadow: 0 20px 40px rgba(47, 60, 51, 0.4), 0 0 20px rgba(158, 172, 162, 0.5);
-    border-color: #9EACA2;
-    transform: translateY(-6px) scale(1.05) rotate(-1deg);
-}
-
-.theme-card:hover .theme-preview-emerald .phone-mockup {
-    box-shadow: 0 24px 50px rgba(0,0,0,0.9), 0 0 30px rgba(223, 190, 126, 0.65);
-    border-color: #fae3ad;
-    transform: translateY(-8px) scale(1.06) rotate(1deg);
-}
-
-
-.theme-card:hover .theme-preview-golden-sunset .phone-mockup {
-    box-shadow: 0 24px 50px rgba(90, 47, 17, 0.5), 0 0 30px rgba(217, 161, 67, 0.65);
-    border-color: #FFF6EB;
-    transform: translateY(-8px) scale(1.06) rotate(1deg);
-}
-
-.theme-card:hover .theme-preview-minimalist-elegant .phone-mockup {
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(215, 203, 182, 0.5);
-    border-color: #f5f2ed;
-    transform: translateY(-8px) scale(1.06) rotate(-1deg);
-}
-.theme-card:hover .theme-preview-royal-ivory .phone-mockup {
-    box-shadow: 0 24px 50px rgba(44, 34, 20, 0.42), 0 0 30px rgba(212, 175, 55, 0.65);
-    border-color: #FFFDF8;
-    transform: translateY(-8px) scale(1.06) rotate(1deg);
-}
-.theme-card:hover .theme-preview-alabaster-bronze .phone-mockup {
-    box-shadow: 0 24px 50px rgba(28, 25, 23, 0.38), 0 0 26px rgba(142, 109, 65, 0.48);
-    border-color: #8E6D41;
-    transform: translateY(-8px) scale(1.06) rotate(-1deg);
-}
-
-/* Slight image zoom/pan effect on card hover */
-.theme-card:hover .phone-screen img {
-    transform: scale(1.06);
-}
 .theme-info { padding: 25px; }
 .theme-name {
     font-family: var(--font-display);
@@ -834,7 +793,11 @@ body {
     .feature-icon { width: 50px; height: 50px; font-size: 1.2rem; }
 
     .themes-grid { grid-template-columns: 1fr; gap: 20px; }
-    .theme-preview { height: 180px; }
+    .theme-preview { height: 210px; }
+    .cover-preview-content { width: 66%; padding: 18px 8px 18px 18px; }
+    .cover-preview-couple { font-size: 1.62rem; }
+    .cover-preview-couple.font-parisienne { font-size: 1.5rem; }
+    .cover-preview-couple.font-cormorant { font-size: 1.38rem; }
 
     .steps-container { flex-direction: column; align-items: center; }
     .step-card { max-width: 100%; }
