@@ -728,6 +728,9 @@
                         <label class="dur-label">
                             <input type="radio" name="order-dur" value="3" checked> 3 Bln
                         </label>
+                        <label class="dur-label dur-label-demo">
+                            <input type="radio" name="order-dur" value="demo-1-day"> <i class="fas fa-flask" style="margin-right: 4px;"></i> Request Demo 1 Hari
+                        </label>
                     </div>
                 </div>
                 <button type="submit" id="btn-order-submit">
@@ -903,6 +906,10 @@
         }
         .dur-label:hover {
             background: rgba(255, 255, 255, 0.08);
+        }
+        .dur-label-demo {
+            grid-column: 1 / -1;
+            border-style: dashed;
         }
 
         #btn-order-submit { 

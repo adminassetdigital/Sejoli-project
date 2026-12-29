@@ -152,6 +152,10 @@ function setupOrderModal() {
     window.updateOrderPrice = () => {
         const themeId = themeSelect.value;
         const dur = form.querySelector('input[name="order-dur"]:checked')?.value || '3';
+        if (dur === 'demo-1-day') {
+            btnSubmit.innerHTML = `<i class="fab fa-whatsapp"></i> REQUEST DEMO 1 HARI`;
+            return;
+        }
         const price = themePricing[themeId]?.[dur] || themePricing['global']?.[dur];
         
         if (price) {
@@ -232,17 +236,27 @@ function setupOrderModal() {
             const themeId = themeSelect.value;
             const themeName = themeSelect.options[themeSelect.selectedIndex].text;
             const durasi = form.querySelector('input[name="order-dur"]:checked').value;
-            const price = themePricing[themeId]?.[durasi] || themePricing['global']?.[durasi];
-            const formattedPrice = price ? 'Rp' + parseInt(price).toLocaleString('id-ID') : '';
-
             const bizNameUpper = bizName.toUpperCase();
-            const msg = `*PEMESANAN UNDANGAN DIGITAL ${bizNameUpper}*%0A%0A` +
-                        `Halo Admin, saya tertarik untuk memesan undangan digital dengan detail sebagai berikut:%0A%0A` +
-                        `- *Nama/Slug:* ${clientName}%0A` +
-                        `- *Pilihan Tema:* ${themeName}%0A` +
-                        `- *Masa Aktif:* ${durasi} bulan%0A` +
-                        (formattedPrice ? `- *Estimasi Harga:* ${formattedPrice}%0A%0A` : `%0A`) +
-                        `Mohon untuk dibantu memproses pesanan ini. Terima kasih!`;
+            let msg = '';
+
+            if (durasi === 'demo-1-day') {
+                msg = `*REQUEST DEMO 1 HARI UNDANGAN DIGITAL ${bizNameUpper}*%0A%0A` +
+                      `Halo Admin, saya ingin request akun demo 1 hari undangan digital dengan detail sebagai berikut:%0A%0A` +
+                      `- *Nama/Slug:* ${clientName}%0A` +
+                      `- *Pilihan Tema:* ${themeName}%0A` +
+                      `- *Masa Aktif:* Demo 1 Hari%0A%0A` +
+                      `Mohon untuk dibantu mengaktifkan demo ini. Terima kasih!`;
+            } else {
+                const price = themePricing[themeId]?.[durasi] || themePricing['global']?.[durasi];
+                const formattedPrice = price ? 'Rp' + parseInt(price).toLocaleString('id-ID') : '';
+                msg = `*PEMESANAN UNDANGAN DIGITAL ${bizNameUpper}*%0A%0A` +
+                      `Halo Admin, saya tertarik untuk memesan undangan digital dengan detail sebagai berikut:%0A%0A` +
+                      `- *Nama/Slug:* ${clientName}%0A` +
+                      `- *Pilihan Tema:* ${themeName}%0A` +
+                      `- *Masa Aktif:* ${durasi} bulan%0A` +
+                      (formattedPrice ? `- *Estimasi Harga:* ${formattedPrice}%0A%0A` : `%0A`) +
+                      `Mohon untuk dibantu memproses pesanan ini. Terima kasih!`;
+            }
             
             window.open(`https://wa.me/${ownerWA}?text=${msg}`, '_blank');
             modal.style.display = 'none';
