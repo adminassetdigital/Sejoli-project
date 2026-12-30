@@ -566,7 +566,7 @@
             id="bride-parents"
             class="text-[12.5px] leading-[1.6] text-[var(--text-muted)] max-w-[340px] mb-2"
           >
-            Putri Pertama dari Bapak H. Hendrawan Kusuma &amp; Ibu Hj. Ratna Dewi
+            Putri dari Bapak H. Hendrawan Kusuma &amp; Ibu Hj. Ratna Dewi
           </p>
 
           <div
@@ -612,7 +612,7 @@
             id="groom-parents"
             class="text-[12.5px] leading-[1.6] text-[var(--text-muted)] max-w-[340px] mb-2"
           >
-            Putra Kedua dari Bapak Ir. Surya Pratama &amp; Ibu Maya Sari
+            Putra dari Bapak Ir. Surya Pratama &amp; Ibu Maya Sari
           </p>
 
           <div
@@ -725,7 +725,7 @@
           Kisah Cinta Kami
         </h2>
 
-        <div id="stories-container" class="flex flex-col gap-12 max-w-[600px] mx-auto text-center"></div>
+        <div id="stories-container" class="flex flex-col gap-16 sm:gap-20 max-w-[600px] mx-auto text-center"></div>
       </div>
     </section>
 
@@ -904,14 +904,14 @@
       <a id="nav-link-events" href="#events" data-section="events" class="nav-item-link" title="Acara" aria-label="Acara">
         <i class="fa-regular fa-calendar text-[14px]"></i>
       </a>
+      <a id="nav-link-video" href="#video-section" data-section="video-section" class="nav-item-link" title="Video" aria-label="Video">
+        <i class="fa-regular fa-circle-play text-[14px]"></i>
+      </a>
       <a id="nav-link-stories" href="#stories" data-section="stories" class="nav-item-link" title="Cerita" aria-label="Cerita">
         <i class="fa-solid fa-book-open text-[14px]"></i>
       </a>
       <a id="nav-link-gallery" href="#gallery" data-section="gallery" class="nav-item-link" title="Galeri" aria-label="Galeri">
         <i class="fa-regular fa-images text-[14px]"></i>
-      </a>
-      <a id="nav-link-video" href="#video-section" data-section="video-section" class="nav-item-link" title="Video" aria-label="Video">
-        <i class="fa-regular fa-circle-play text-[14px]"></i>
       </a>
       <a id="nav-link-gifts" href="#gifts" data-section="gifts" class="nav-item-link" title="Hadiah" aria-label="Hadiah">
         <i class="fa-solid fa-gift text-[14px]"></i>
@@ -1006,7 +1006,7 @@
       bride: {
         nickname: "Adeline",
         fullname: "Adeline Putri Maharani, S.Ars.",
-        parents: "Putri Pertama dari Bapak H. Hendrawan Kusuma & Ibu Hj. Ratna Dewi",
+        parents: "Putri dari Bapak H. Hendrawan Kusuma & Ibu Hj. Ratna Dewi",
         photo: FALLBACK_BRIDE_IMG,
         instagram: "adelineputri",
         tiktok: "",
@@ -1015,7 +1015,7 @@
       groom: {
         nickname: "Julian",
         fullname: "Julian Mahendra Pratama, S.T.",
-        parents: "Putra Kedua dari Bapak Ir. Surya Pratama & Ibu Maya Sari",
+        parents: "Putra dari Bapak Ir. Surya Pratama & Ibu Maya Sari",
         photo: FALLBACK_GROOM_IMG,
         instagram: "julianpratama",
         tiktok: "",
@@ -1588,9 +1588,9 @@
       storiesContainer.innerHTML = "";
       if (merged.stories && merged.stories.length > 0) {
         toggleSectionAndNav("stories", "nav-link-stories", true);
-        merged.stories.forEach((st) => {
+        merged.stories.forEach((st, idx) => {
           const item = document.createElement("article");
-          item.className = "flex flex-col items-center gap-3 w-full";
+          item.className = "flex flex-col items-center gap-3.5 w-full";
           item.innerHTML = `
             ${st.photo ? `
               <div class="w-full aspect-video rounded-[8px] overflow-hidden border border-[var(--border-subtle)] bg-black/40 mb-1 shadow-[0_14px_34px_rgba(10,4,7,0.45)]">
@@ -1602,6 +1602,7 @@
               <h3 class="font-serif-editorial text-[26px] sm:text-[28px] text-[var(--text-pure)] font-normal leading-snug">${escapeHtml(st.title)}</h3>
               <p class="w-full max-w-[560px] text-[13.5px] sm:text-[14px] leading-[1.7] text-[var(--text-muted)]">${escapeHtml(st.description)}</p>
             </div>
+            ${idx < merged.stories.length - 1 ? `<div class="editorial-divider mt-8"></div>` : ""}
           `;
           storiesContainer.appendChild(item);
         });
