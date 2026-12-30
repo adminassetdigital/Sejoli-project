@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let currentCropTarget = null;
     let selectedGalleryFiles = []; // To store newly selected gallery files
     let isDraftPending = false; // To prevent auto-save from overwriting draft
+    let musicPreviewObjectUrl = null; // Temporary object URL for newly picked audio file
 
     const bankLogos = {
         'BCA': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/960px-Bank_Central_Asia.svg.png',
@@ -724,6 +725,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (config.coverImage) setPreview('cover-photo-preview', config.coverImage);
         if (config.ogImage) setPreview('thumb-photo-preview', config.ogImage);
 
+        const savedMusicUrl = config.music || config.backgroundMusic || '';
+        const musicUrlInput = document.getElementById('music-url');
+        const musicFileInput = document.getElementById('music-file');
+        if (musicUrlInput) musicUrlInput.value = savedMusicUrl;
+        if (musicFileInput) musicFileInput.value = '';
+        updateMusicPreview(savedMusicUrl, 'saved');
+
         const events = config.events && config.events.length > 0 ? config.events : [
             { title: 'Akad Nikah', date: '', time: '', location: '', address: '', mapsUrl: '' },
             { title: 'Resepsi', date: '', time: '', location: '', address: '', mapsUrl: '' }
@@ -732,6 +740,97 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderDynamicGallery(config.gallery || []);
         renderDynamicStories(config.stories || []);
         renderDynamicGifts(config.gifts || []);
+    }
+
+    function extractMusicFileName(source) {
+        if (!source) return '';
+        if (typeof source === 'object' && source.name) return source.name;
+        try {
+            const cleanUrl = String(source).split('#')[0].split('?')[0];
+            const rawSegment = cleanUrl.split('/').pop() || cleanUrl;
+            const decoded = decodeURIComponent(rawSegment);
+            return decoded.replace(/^\d{10,}_/, '') || 'lagu-undangan.mp3';
+        } catch (err) {
+            return 'lagu-undangan.mp3';
+        }
+    }
+
+    function revokeMusicObjectUrl() {
+        if (musicPreviewObjectUrl) {
+            URL.revokeObjectURL(musicPreviewObjectUrl);
+            musicPreviewObjectUrl = null;
+        }
+    }
+
+    function updateMusicPreview(source, mode = 'saved') {
+        const container = document.getElementById('music-preview-container');
+        const nameEl = document.getElementById('music-file-name');
+        const badgeEl = document.getElementById('music-status-badge');
+        const audioEl = document.getElementById('music-audio-preview');
+        if (!container || !nameEl || !badgeEl || !audioEl) return;
+
+        revokeMusicObjectUrl();
+
+        if (!source) {
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            audioEl.load();
+            nameEl.textContent = '';
+            nameEl.removeAttribute('title');
+            container.style.display = 'none';
+            return;
+        }
+
+        const isPendingFile = mode === 'pending' && typeof source === 'object';
+        const displayName = extractMusicFileName(source);
+        nameEl.textContent = displayName;
+        nameEl.title = displayName;
+
+        if (isPendingFile) {
+            musicPreviewObjectUrl = URL.createObjectURL(source);
+            audioEl.src = musicPreviewObjectUrl;
+            badgeEl.className = 'music-status-badge pending';
+            badgeEl.innerHTML = '<i class="fas fa-clock"></i> Siap diunggah';
+        } else {
+            audioEl.src = String(source);
+            badgeEl.className = 'music-status-badge saved';
+            badgeEl.innerHTML = '<i class="fas fa-check-circle"></i> Tersimpan';
+        }
+
+        container.style.display = 'flex';
+    }
+
+    const musicFileInputEl = document.getElementById('music-file');
+    if (musicFileInputEl) {
+        musicFileInputEl.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+                updateMusicPreview(file, 'pending');
+            } else {
+                const existingUrl = document.getElementById('music-url')?.value?.trim() || '';
+                updateMusicPreview(existingUrl, 'saved');
+            }
+        });
+    }
+
+    const btnDeleteMusic = document.getElementById('btn-delete-music');
+    if (btnDeleteMusic) {
+        btnDeleteMusic.addEventListener('click', () => {
+            const musicUrlInput = document.getElementById('music-url');
+            const musicFileInput = document.getElementById('music-file');
+            const hadSavedMusic = Boolean(musicUrlInput?.value?.trim());
+            const hadPendingFile = Boolean(musicFileInput?.files?.[0]);
+
+            if (musicFileInput) musicFileInput.value = '';
+            if (musicUrlInput) musicUrlInput.value = '';
+            updateMusicPreview('');
+
+            if (hadSavedMusic) {
+                showToast('Lagu latar dihapus. Klik "SIMPAN & UPDATE UNDANGAN" untuk menerapkan perubahan.', 'success', 'Lagu Dihapus');
+            } else if (hadPendingFile) {
+                showToast('Pilihan file lagu baru dibatalkan.', 'info', 'File Dibatalkan');
+            }
+        });
     }
 
     function setPreview(id, url) {
@@ -790,7 +889,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             let brideUrl = brideUrlInput.startsWith('blob:') ? (currentConfig.couple?.bride?.image || '') : brideUrlInput;
             let coverUrl = coverUrlInput.startsWith('blob:') ? (currentConfig.coverImage || '') : coverUrlInput;
             let thumbUrl = thumbUrlInput.startsWith('blob:') ? (currentConfig.ogImage || '') : thumbUrlInput;
-            let musicUrl = currentConfig.music;
+            const musicUrlInputVal = document.getElementById('music-url')?.value?.trim() || '';
+            let musicUrl = musicUrlInputVal;
             let galleryUrls = [];
             document.querySelectorAll('#gallery-preview .existing-img').forEach(img => {
                 galleryUrls.push(img.src);
@@ -969,7 +1069,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 youtubeUrl: document.getElementById('youtube-url').value,
                 coverImage: coverUrl,
                 ogImage: thumbUrl,
-                music: musicUrl
+                music: musicUrl,
+                ...(currentConfig && 'backgroundMusic' in currentConfig ? { backgroundMusic: musicUrl } : {})
             };
 
             console.log("Mengirim Update ke Database Invitations...", updatedConfig);
@@ -1018,6 +1119,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('bride-photo-url').value = brideUrl || '';
             document.getElementById('cover-photo-url').value = coverUrl || '';
             document.getElementById('thumb-photo-url').value = thumbUrl || '';
+            const savedMusicInput = document.getElementById('music-url');
+            const savedMusicFileInput = document.getElementById('music-file');
+            if (savedMusicInput) savedMusicInput.value = musicUrl || '';
+            if (savedMusicFileInput) savedMusicFileInput.value = '';
+            updateMusicPreview(musicUrl || '', 'saved');
             
             if (groomUrl && document.querySelector('#groom-photo-preview img')) document.querySelector('#groom-photo-preview img').src = groomUrl;
             if (brideUrl && document.querySelector('#bride-photo-preview img')) document.querySelector('#bride-photo-preview img').src = brideUrl;
