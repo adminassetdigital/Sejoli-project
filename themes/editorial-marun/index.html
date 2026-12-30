@@ -379,7 +379,7 @@
     style="background: linear-gradient(160deg, var(--bg-backdrop-start) 0%, var(--bg-backdrop-end) 100%);"
   >
     <div
-      class="invitation-stage grain-overlay flex flex-col justify-between items-center text-center px-6 py-6 sm:py-10 min-h-full"
+      class="invitation-stage grain-overlay flex flex-col justify-center items-center text-center px-6 pt-8 pb-16 sm:py-12 gap-5 sm:gap-6 min-h-full"
       style="background: linear-gradient(180deg, #09090B 0%, #160509 55%, #09090B 100%);"
     >
       <div class="ambient-orb ambient-orb-maroon -top-24 -left-20"></div>
@@ -387,13 +387,13 @@
       <canvas id="ambient-particles-cover" class="absolute inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
 
       <!-- Top Title -->
-      <div class="editorial-inner relative z-10 w-full pt-1 sm:pt-3">
-        <p class="font-label text-[10px] tracking-[0.24em] text-[var(--text-muted)] mb-2">
+      <div class="editorial-inner relative z-10 w-full">
+        <p class="font-label text-[10px] tracking-[0.24em] text-[var(--text-muted)] mb-1.5">
           The Wedding Of
         </p>
         <h1
           id="cover-couple-title"
-          class="font-serif-editorial text-[34px] sm:text-[46px] text-[var(--text-pure)] font-normal leading-relaxed py-1 overflow-visible inline-block"
+          class="font-serif-editorial text-[34px] sm:text-[46px] text-[var(--text-pure)] font-normal leading-tight py-1 overflow-visible inline-block"
         >
           Adeline &amp; Julian
         </h1>
@@ -403,16 +403,16 @@
         >
           Sabtu, 19 Desember 2026
         </p>
-        <svg class="w-40 h-5 mx-auto mt-3 text-[var(--border-subtle)]" viewBox="0 0 200 24" fill="none" aria-hidden="true">
+        <svg class="w-40 h-5 mx-auto mt-2.5 text-[var(--border-subtle)]" viewBox="0 0 200 24" fill="none" aria-hidden="true">
           <line x1="0" y1="12" x2="84" y2="12" stroke="currentColor" stroke-width="1" />
           <polygon points="100,4 108,12 100,20 92,12" stroke="#F3ECEE" stroke-opacity="0.55" stroke-width="1" fill="none" />
           <line x1="116" y1="12" x2="200" y2="12" stroke="currentColor" stroke-width="1" />
         </svg>
       </div>
 
-      <!-- Center-Bottom Couple Portrait -->
-      <div class="relative z-10 w-full my-2 sm:my-3 flex items-center justify-center">
-        <div class="editorial-frame-corner shimmer-overlay w-full max-w-[260px] sm:max-w-[330px] max-h-[40vh] sm:max-h-[46vh] aspect-[3/4] overflow-hidden relative rounded-[4px]">
+      <!-- Center Couple Portrait -->
+      <div class="relative z-10 w-full flex items-center justify-center">
+        <div class="editorial-frame-corner shimmer-overlay w-full max-w-[250px] sm:max-w-[310px] max-h-[38vh] sm:max-h-[44vh] aspect-[3/4] overflow-hidden relative rounded-[4px]">
           <img
             id="cover-photo"
             src="/assets/images/theme-cover-gold.jpg"
@@ -423,15 +423,15 @@
         </div>
       </div>
 
-      <!-- Bottom Guest Greeting & Open Button -->
-      <div class="editorial-inner relative z-10 w-full pb-2 sm:pb-4 flex flex-col items-center gap-3.5">
+      <!-- Guest Greeting & Open Button -->
+      <div class="editorial-inner relative z-10 w-full -mt-1 flex flex-col items-center gap-3">
         <div class="w-full">
-          <p class="font-label text-[10px] tracking-[0.22em] text-[var(--text-muted)] mb-1">
+          <p class="font-label text-[10px] tracking-[0.22em] text-[var(--text-muted)] mb-0.5">
             Kepada Yth.
           </p>
           <p
             id="guest-name-cover"
-            class="font-serif-editorial text-[22px] text-[var(--text-pure)] leading-relaxed py-1 overflow-visible"
+            class="font-serif-editorial text-[22px] sm:text-[24px] text-[var(--text-pure)] leading-snug py-0.5 overflow-visible"
           >
             Tamu Undangan
           </p>
@@ -440,7 +440,7 @@
         <button
           id="btn-open-invitation"
           type="button"
-          class="btn-pill animate-pill-glow mt-1"
+          class="btn-pill animate-pill-glow"
         >
           <i class="fa-regular fa-envelope-open text-[13px] btn-icon"></i>
           <span>Buka Undangan</span>
