@@ -1257,7 +1257,28 @@
       return match ? match[1] : "";
     }
 
-    // Crisp inline SVG badges/logos for Indonesian banks & e-wallets (zero broken URLs)
+    // Official Indonesian bank & e-wallet logo URLs (matching Nordic Minimalist)
+    function getBankLogo(bank) {
+      const b = String(bank || "").toLowerCase();
+      if (b.includes("bca")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/960px-Bank_Central_Asia.svg.png";
+      if (b.includes("mandiri")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bank_Mandiri_logo_2016.svg/250px-Bank_Mandiri_logo_2016.svg.png";
+      if (b.includes("bni")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Bank_Negara_Indonesia_logo_%282004%29.svg/250px-Bank_Negara_Indonesia_logo_%282004%29.svg.png";
+      if (b.includes("bri")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/BRI_2025.svg/960px-BRI_2025.svg.png";
+      if (b.includes("bsi") || b.includes("syariah indonesia")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Bank_Syariah_Indonesia.svg/960px-Bank_Syariah_Indonesia.svg.png";
+      if (b.includes("dana")) return "https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg";
+      if (b.includes("gopay")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Logo_Gopay.svg/960px-Logo_Gopay.svg.png";
+      if (b.includes("ovo")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Logo_ovo_purple.svg/960px-Logo_ovo_purple.svg.png";
+      if (b.includes("shopee") || b.includes("spay")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Shopee.svg/1024px-Shopee.svg.png";
+      if (b.includes("cimb") || b.includes("niaga")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/CIMB_Niaga_logo.svg/800px-CIMB_Niaga_logo.svg.png";
+      if (b.includes("jago")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Bank_Jago_logo.svg/1200px-Bank_Jago_logo.svg.png";
+      if (b.includes("permata")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/PermataBank_logo.svg/1200px-PermataBank_logo.svg.png";
+      if (b.includes("jenius") || b.includes("btpn")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Jenius-logo.png/640px-Jenius-logo.png";
+      if (b.includes("seabank")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/SeaBank_logo.svg/1200px-SeaBank_logo.svg.png";
+      if (b.includes("muamalat")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Bank_Muamalat_logo.svg/1200px-Bank_Muamalat_logo.svg.png";
+      return null;
+    }
+
+    // Crisp inline SVG fallback badges if external bank logo URL fails to load
     function getBankLogoSvg(bankName) {
       const n = String(bankName || "").toUpperCase();
       if (n.includes("BCA")) {
@@ -1631,9 +1652,9 @@
             card.querySelector(".btn-copy-gift").addEventListener("click", () => copyText(addr, "Alamat pengiriman berhasil disalin"));
           } else {
             const acc = gift.accountNumber || "";
-            const knownBank = /BCA|MANDIRI|BNI|BRI|BSI|GOPAY|DANA|OVO|SHOPEE/i.test(gift.bankName || "");
+            const logoUrl = gift.logo || getBankLogo(gift.bankName);
             card.innerHTML = `
-              <div class="gift-logo-wrap bg-white rounded-[6px] px-3.5 py-1.5 mb-1 inline-flex items-center justify-center min-h-[36px]">
+              <div class="gift-logo-wrap bg-white rounded-[6px] border border-white/80 shadow-sm px-3 py-1.5 mb-1 inline-flex items-center justify-center min-h-[36px]">
                 ${getBankLogoSvg(gift.bankName)}
               </div>
               <p class="font-serif-editorial text-[24px] tracking-wider text-[var(--text-pure)] tabular-nums">${escapeHtml(acc)}</p>
@@ -1643,12 +1664,13 @@
                 <span>Salin Nomor</span>
               </button>
             `;
-            if (!knownBank && gift.logo) {
+            if (logoUrl) {
               const logoWrap = card.querySelector(".gift-logo-wrap");
               const img = document.createElement("img");
-              img.src = gift.logo;
+              img.src = logoUrl;
               img.alt = gift.bankName || "Bank";
-              img.className = "h-6 w-auto object-contain";
+              img.className = "h-5 max-w-[90px] object-contain";
+              img.referrerPolicy = "no-referrer";
               img.addEventListener("error", () => {
                 logoWrap.innerHTML = getBankLogoSvg(gift.bankName);
               }, { once: true });
