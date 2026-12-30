@@ -725,7 +725,7 @@
           Kisah Cinta Kami
         </h2>
 
-        <div id="stories-container" class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center"></div>
+        <div id="stories-container" class="flex flex-col gap-12 max-w-[600px] mx-auto text-center"></div>
       </div>
     </section>
 
@@ -1589,17 +1589,19 @@
       if (merged.stories && merged.stories.length > 0) {
         toggleSectionAndNav("stories", "nav-link-stories", true);
         merged.stories.forEach((st) => {
-          const item = document.createElement("div");
-          item.className = "flex flex-col items-center gap-3";
+          const item = document.createElement("article");
+          item.className = "flex flex-col items-center gap-3 w-full";
           item.innerHTML = `
             ${st.photo ? `
-              <div class="w-full max-w-[300px] aspect-[4/3] rounded-[6px] overflow-hidden mb-1">
-                <img src="${escapeHtml(st.photo)}" alt="${escapeHtml(st.title)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_COUPLE_IMG}';" />
+              <div class="w-full aspect-video rounded-[8px] overflow-hidden border border-[var(--border-subtle)] bg-black/40 mb-1 shadow-[0_14px_34px_rgba(10,4,7,0.45)]">
+                <img src="${escapeHtml(st.photo)}" alt="${escapeHtml(st.title)}" class="w-full h-full object-cover object-center" onerror="this.onerror=null;this.src='${FALLBACK_COUPLE_IMG}';" />
               </div>
             ` : ""}
-            <span class="font-label text-[10px] text-[var(--text-muted)]">${escapeHtml(st.date)}</span>
-            <h3 class="font-serif-editorial text-[24px] text-[var(--text-pure)] font-normal">${escapeHtml(st.title)}</h3>
-            <p class="text-[12.5px] leading-[1.6] text-[var(--text-muted)] max-w-[300px]">${escapeHtml(st.description)}</p>
+            <div class="w-full px-1 flex flex-col items-center gap-1.5">
+              ${st.date ? `<span class="font-label text-[10px] tracking-[0.2em] text-[var(--text-muted)]">${escapeHtml(st.date)}</span>` : ""}
+              <h3 class="font-serif-editorial text-[26px] sm:text-[28px] text-[var(--text-pure)] font-normal leading-snug">${escapeHtml(st.title)}</h3>
+              <p class="w-full max-w-[560px] text-[13.5px] sm:text-[14px] leading-[1.7] text-[var(--text-muted)]">${escapeHtml(st.description)}</p>
+            </div>
           `;
           storiesContainer.appendChild(item);
         });
