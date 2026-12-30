@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let baseDomain = window.BASE_DOMAIN || hostname.replace('app.', '').replace('www.', '');
             const isLegacyTheme = ['royal-gold', 'floral-light', 'midnight-dark', 'v1'].includes(theme);
-            const resolvedThemeSlug = theme === 'royal-ivory-gold' ? 'royal-ivory' : ((theme === 'minimalis-elegan' || theme === 'sejoli-minimalis-elegan') ? 'alabaster-bronze' : (theme === 'editorial-maroon' ? 'editorial-marun' : theme));
+            const resolvedThemeSlug = theme === 'royal-ivory-gold' ? 'royal-ivory' : ((theme === 'minimalis-elegan' || theme === 'sejoli-minimalis-elegan') ? 'alabaster-bronze' : (theme === 'editorial-maroon' ? 'editorial-marun' : (theme === 'soren-freya' ? 'champagne-ivory' : theme)));
             const themePath = isLegacyTheme ? '/themes/v1/index.html' : `/themes/${resolvedThemeSlug}/index.html`;
             let previewUrl = (isHostingPlatform) ? `${themePath}?u=${item.slug}` : `${window.location.protocol}//${item.slug}.${baseDomain}`;
             if (hostname === 'localhost' || hostname === '127.0.0.1') previewUrl = `${themePath}?u=${item.slug}`;
@@ -457,7 +457,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' },
             { name: 'Royal Ivory & Gold (Luxury Ivory & Gold)', val: 'royal-ivory', icon: 'fas fa-gem' },
             { name: 'Alabaster Bronze (Editorial Alabaster & Champagne)', val: 'alabaster-bronze', icon: 'fas fa-pen-nib' },
-            { name: 'Editorial Marun (Dark Maroon & Velvet Editorial)', val: 'editorial-marun', icon: 'fas fa-wine-glass' }
+            { name: 'Editorial Marun (Dark Maroon & Velvet Editorial)', val: 'editorial-marun', icon: 'fas fa-wine-glass' },
+            { name: 'Champagne Ivory (Obsidian, Ivory & Champagne Gold)', val: 'champagne-ivory', icon: 'fas fa-champagne-glasses' }
         ];
 
         wrapper.innerHTML = `
@@ -580,7 +581,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 { id: 'minimalist-elegant', name: 'Minimalist Elegant' },
                 { id: 'royal-ivory', name: 'Royal Ivory & Gold' },
                 { id: 'alabaster-bronze', name: 'Alabaster Bronze' },
-                { id: 'editorial-marun', name: 'Editorial Marun' }
+                { id: 'editorial-marun', name: 'Editorial Marun' },
+                { id: 'champagne-ivory', name: 'Champagne Ivory' }
             ];
             tbody.innerHTML = '';
             themes.forEach(t => {

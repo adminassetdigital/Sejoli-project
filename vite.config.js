@@ -46,6 +46,7 @@ export default defineConfig({
         theme_royal_ivory: resolve(__dirname, 'themes/royal-ivory/index.html'),
         theme_alabaster_bronze: resolve(__dirname, 'themes/alabaster-bronze/index.html'),
         theme_editorial_marun: resolve(__dirname, 'themes/editorial-marun/index.html'),
+        theme_champagne_ivory: resolve(__dirname, 'themes/champagne-ivory/index.html'),
         ...getThemeInputs(),
       },
     },

@@ -133,6 +133,10 @@ async function initApp(slug) {
             window.location.href = `/themes/editorial-marun/${window.location.search || '?u=demo'}`;
             return;
         }
+        if (slug === 'demo13' || slug === 'demo-champagne-ivory' || slug === 'demo-soren-freya') {
+            window.location.href = `/themes/champagne-ivory/${window.location.search || '?u=demo'}`;
+            return;
+        }
 
         if (slug === 'demo' || slug === 'demo2' || slug === 'demo3') {
             if (!window.config) throw new Error("Data demo tidak tersedia");
@@ -260,6 +264,11 @@ async function initApp(slug) {
         if (config.theme === 'editorial-marun' || config.theme === 'editorial-maroon') {
             const query = window.location.search || (`?u=${encodeURIComponent(slug)}`);
             window.location.href = `/themes/editorial-marun/${query}`;
+            return;
+        }
+        if (config.theme === 'champagne-ivory' || config.theme === 'soren-freya') {
+            const query = window.location.search || (`?u=${encodeURIComponent(slug)}`);
+            window.location.href = `/themes/champagne-ivory/${query}`;
             return;
         }
 
