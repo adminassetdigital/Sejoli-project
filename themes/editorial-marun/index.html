@@ -20,6 +20,17 @@
   <script src="/supabase-config.js"></script>
   <script src="/config.js"></script>
 
+  <!-- Prevent demo photo/text flash on client invitations before Supabase resolves -->
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var s = (p.get("u") || window.FORCE_SLUG || "demo").trim();
+      if (s && s !== "demo") {
+        document.documentElement.classList.add("is-client-loading");
+      }
+    })();
+  </script>
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,6 +61,28 @@
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+
+    #cover-photo,
+    #hero-photo,
+    #bride-photo,
+    #groom-photo,
+    #cover-couple-title,
+    #cover-date,
+    #hero-couple-title,
+    #hero-date {
+      transition: opacity 320ms ease;
+    }
+
+    html.is-client-loading #cover-photo,
+    html.is-client-loading #hero-photo,
+    html.is-client-loading #bride-photo,
+    html.is-client-loading #groom-photo,
+    html.is-client-loading #cover-couple-title,
+    html.is-client-loading #cover-date,
+    html.is-client-loading #hero-couple-title,
+    html.is-client-loading #hero-date {
+      opacity: 0;
     }
 
     .font-serif-editorial {
@@ -415,10 +448,10 @@
         <div class="editorial-frame-corner shimmer-overlay w-full max-w-[250px] sm:max-w-[310px] max-h-[38vh] sm:max-h-[44vh] aspect-[3/4] overflow-hidden relative rounded-[4px]">
           <img
             id="cover-photo"
-            src="/assets/images/theme-cover-gold.jpg"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback="/assets/images/theme-cover-gold.jpg"
             alt="Potret Mempelai"
             class="w-full h-full object-cover object-top cover-portrait-mask"
-            onerror="this.onerror=null;this.src='/assets/images/theme-cover-gold.jpg';"
           />
         </div>
       </div>
@@ -482,10 +515,10 @@
         <div class="editorial-frame-corner shimmer-overlay w-full max-w-[330px] sm:max-w-[380px] aspect-[3/4] overflow-hidden relative rounded-[4px]">
           <img
             id="hero-photo"
-            src="/assets/images/theme-cover-gold.jpg"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback="/assets/images/theme-cover-gold.jpg"
             alt="Potret Utama Mempelai"
             class="w-full h-full object-cover object-top cover-portrait-mask will-change-transform"
-            onerror="this.onerror=null;this.src='/assets/images/theme-cover-gold.jpg';"
           />
         </div>
       </div>
@@ -541,10 +574,10 @@
           <div class="editorial-frame-corner w-[250px] sm:w-[270px] aspect-[3/4] rounded-[6px] overflow-hidden shadow-[0_18px_40px_rgba(10,4,7,0.55)] mb-2">
             <img
               id="bride-photo"
-              src="/assets/images/theme-cover-floral.jpg"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback="/assets/images/theme-cover-floral.jpg"
               alt="Mempelai Wanita"
               class="w-full h-full object-cover object-top"
-              onerror="this.onerror=null;this.src='/assets/images/theme-cover-floral.jpg';"
             />
           </div>
 
@@ -587,10 +620,10 @@
           <div class="editorial-frame-corner w-[250px] sm:w-[270px] aspect-[3/4] rounded-[6px] overflow-hidden shadow-[0_18px_40px_rgba(10,4,7,0.55)] mb-2">
             <img
               id="groom-photo"
-              src="/assets/images/theme-cover-midnight.jpg"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback="/assets/images/theme-cover-midnight.jpg"
               alt="Mempelai Pria"
               class="w-full h-full object-cover object-top"
-              onerror="this.onerror=null;this.src='/assets/images/theme-cover-midnight.jpg';"
             />
           </div>
 
@@ -1481,6 +1514,40 @@
       if (nav) nav.style.display = shouldShow ? "" : "none";
     }
 
+    function setImageWithFallback(imgId, url, fallbackUrl) {
+      const img = document.getElementById(imgId);
+      if (!img) return null;
+      const targetUrl = sanitizeUrl(url, true) || fallbackUrl;
+      if (img.getAttribute("data-applied-src") === targetUrl) return img;
+      img.setAttribute("data-applied-src", targetUrl);
+      img.onerror = function () {
+        if (img.getAttribute("data-fallback-used") === "1") return;
+        img.setAttribute("data-fallback-used", "1");
+        if (fallbackUrl) img.src = fallbackUrl;
+      };
+      img.removeAttribute("data-fallback-used");
+      img.src = targetUrl;
+      return img;
+    }
+
+    function revealClientContentWhenReady(coverImg) {
+      const root = document.documentElement;
+      if (!root.classList.contains("is-client-loading")) return;
+      let done = false;
+      const reveal = () => {
+        if (done) return;
+        done = true;
+        root.classList.remove("is-client-loading");
+      };
+      if (!coverImg || (coverImg.complete && coverImg.naturalWidth > 0)) {
+        reveal();
+        return;
+      }
+      coverImg.addEventListener("load", reveal, { once: true });
+      coverImg.addEventListener("error", reveal, { once: true });
+      setTimeout(reveal, 1800);
+    }
+
     function applyConfig(cfg) {
       const merged = normalizeConfig(cfg);
 
@@ -1494,8 +1561,9 @@
       document.getElementById("hero-date").textContent = merged.weddingDateShort;
       document.getElementById("footer-copyright").textContent = `© ${new Date().getFullYear()} ${merged.coupleTitle}. All Rights Reserved.`;
 
-      document.getElementById("cover-photo").src = merged.coverPhoto;
-      document.getElementById("hero-photo").src = merged.heroPhoto;
+      const coverImgEl = setImageWithFallback("cover-photo", merged.coverPhoto, FALLBACK_COUPLE_IMG);
+      setImageWithFallback("hero-photo", merged.heroPhoto, FALLBACK_COUPLE_IMG);
+      revealClientContentWhenReady(coverImgEl);
 
       const audio = document.getElementById("bgm-audio");
       if (merged.musicUrl && audio.getAttribute("data-src") !== merged.musicUrl) {
@@ -1520,7 +1588,7 @@
       }
 
       // Couple
-      document.getElementById("bride-photo").src = sanitizeUrl(merged.bride.photo, true) || FALLBACK_BRIDE_IMG;
+      setImageWithFallback("bride-photo", merged.bride.photo, FALLBACK_BRIDE_IMG);
       document.getElementById("bride-nickname").textContent = merged.bride.nickname;
       document.getElementById("bride-fullname").textContent = merged.bride.fullname;
       const brideParentsEl = document.getElementById("bride-parents");
@@ -1528,7 +1596,7 @@
       brideParentsEl.style.display = merged.bride.parents ? "" : "none";
       renderSocialContainer("bride-social-container", "bride-parents", merged.bride);
 
-      document.getElementById("groom-photo").src = sanitizeUrl(merged.groom.photo, true) || FALLBACK_GROOM_IMG;
+      setImageWithFallback("groom-photo", merged.groom.photo, FALLBACK_GROOM_IMG);
       document.getElementById("groom-nickname").textContent = merged.groom.nickname;
       document.getElementById("groom-fullname").textContent = merged.groom.fullname;
       const groomParentsEl = document.getElementById("groom-parents");
@@ -1948,23 +2016,51 @@
         document.getElementById("rsvp-name").value = guestName;
       }
 
-      let resolvedConfig = DEMO_CONFIG;
-      if (currentSlug !== "demo" && window.supabaseClient) {
+      const CONFIG_CACHE_KEY = `sejoli_cfg_cache_${currentSlug.toLowerCase()}`;
+      let appliedCacheJson = "";
+
+      if (currentSlug !== "demo") {
+        // Apply cached client config immediately on repeat visits so client photo shows without waiting
         try {
-          const { data, error } = await window.supabaseClient
-            .from("invitations")
-            .select("config")
-            .ilike("slug", currentSlug)
-            .maybeSingle();
-          if (!error && data && data.config) {
-            resolvedConfig = data.config;
+          const cachedRaw = localStorage.getItem(CONFIG_CACHE_KEY);
+          if (cachedRaw) {
+            const cachedCfg = JSON.parse(cachedRaw);
+            if (cachedCfg && typeof cachedCfg === "object") {
+              appliedCacheJson = cachedRaw;
+              applyConfig(cachedCfg);
+            }
           }
-        } catch (err) {
-          console.warn("Gagal memuat konfigurasi undangan dari Supabase:", err);
+        } catch (e) {}
+
+        let resolvedConfig = null;
+        if (window.supabaseClient) {
+          try {
+            const { data, error } = await window.supabaseClient
+              .from("invitations")
+              .select("config")
+              .ilike("slug", currentSlug)
+              .maybeSingle();
+            if (!error && data && data.config) {
+              resolvedConfig = data.config;
+            }
+          } catch (err) {
+            console.warn("Gagal memuat konfigurasi undangan dari Supabase:", err);
+          }
         }
+
+        if (resolvedConfig) {
+          const freshJson = JSON.stringify(resolvedConfig);
+          try { localStorage.setItem(CONFIG_CACHE_KEY, freshJson); } catch (e) {}
+          if (freshJson !== appliedCacheJson) {
+            applyConfig(resolvedConfig);
+          }
+        } else if (!appliedCacheJson) {
+          applyConfig(DEMO_CONFIG);
+        }
+      } else {
+        applyConfig(DEMO_CONFIG);
       }
 
-      applyConfig(resolvedConfig);
       await loadWishes();
       initScrollSpy();
 
