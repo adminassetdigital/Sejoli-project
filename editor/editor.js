@@ -274,6 +274,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                         themePath = '/themes/royal-ivory/index.html';
                     } else if (clientTheme === 'alabaster-bronze' || clientTheme === 'minimalis-elegan' || clientTheme === 'sejoli-minimalis-elegan') {
                         themePath = '/themes/alabaster-bronze/index.html';
+                    } else if (clientTheme === 'editorial-marun' || clientTheme === 'editorial-maroon') {
+                        themePath = '/themes/editorial-marun/index.html';
                     } else if (clientTheme === 'botanical' || clientTheme === 'modern-botanical') {
                         themePath = '/themes/botanical/index.html';
                     }
@@ -643,7 +645,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 { name: 'Golden Sunset (Warm Amber Gold & Sand)', val: 'golden-sunset', icon: 'fas fa-sun' },
                 { name: 'Minimalist Elegant (Editorial & Champagne)', val: 'minimalist-elegant', icon: 'fas fa-feather' },
                 { name: 'Royal Ivory & Gold (Luxury Ivory & Gold)', val: 'royal-ivory', icon: 'fas fa-gem' },
-                { name: 'Alabaster Bronze (Editorial Alabaster & Champagne)', val: 'alabaster-bronze', icon: 'fas fa-pen-nib' }
+                { name: 'Alabaster Bronze (Editorial Alabaster & Champagne)', val: 'alabaster-bronze', icon: 'fas fa-pen-nib' },
+                { name: 'Editorial Marun (Dark Maroon & Velvet Editorial)', val: 'editorial-marun', icon: 'fas fa-wine-glass' }
             ];
             const currentTheme = config.theme || 'royal-gold';
             const themeObj = themes.find(t => t.val === currentTheme) || themes[0];

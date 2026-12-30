@@ -149,6 +149,7 @@ function createMockSupabaseClient() {
                 'minimalist-elegant': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'royal-ivory': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'alabaster-bronze': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
+                'editorial-marun': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' },
                 'modern-botanical': { '1': '99000', '2': '149000', '3': '199000', orig: '250000' }
             })}
         ]);
@@ -241,6 +242,14 @@ function createMockSupabaseClient() {
                 expiry_days: 365,
                 created_at: new Date().toISOString(),
                 config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'alabaster-bronze' }
+            },
+            {
+                id: 'inv-client-demo-editorial-marun',
+                slug: 'demo-editorial-marun',
+                password: 'demo',
+                expiry_days: 365,
+                created_at: new Date().toISOString(),
+                config: { ...defaultWeddingConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'editorial-marun' }
             }
         ]);
 

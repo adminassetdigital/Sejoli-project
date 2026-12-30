@@ -391,6 +391,21 @@ body {
     --cp-btn-text: #faf8f5;
     --cp-ornament: #8e6d41;
 }
+.theme-preview-editorial-marun {
+    --cp-bg: #1c060a;
+    --cp-bg-fade: rgba(28, 6, 10, 0.86);
+    --cp-kicker: #d8c7cd;
+    --cp-title: #f8f2f4;
+    --cp-date: #cfb9c1;
+    --cp-btn-bg: #7a192b;
+    --cp-btn-text: #ffffff;
+    --cp-ornament: #d8c7cd;
+}
+.theme-badge-editorial-marun {
+    background: rgba(122, 25, 43, 0.28);
+    border: 1px solid rgba(216, 199, 205, 0.45);
+    color: #f8f2f4;
+}
 
 /* Split Cover Preview Layout */
 .cover-preview-media {
@@ -436,6 +451,9 @@ body {
 }
 .theme-preview-alabaster-bronze .cover-preview-media img {
     filter: saturate(0.62) sepia(0.12) contrast(0.98);
+}
+.theme-preview-editorial-marun .cover-preview-media img {
+    filter: saturate(0.78) sepia(0.18) brightness(0.82) hue-rotate(-18deg);
 }
 .theme-card:hover .cover-preview-media img {
     transform: scale(1.045);
@@ -492,6 +510,10 @@ body {
     font-weight: 600;
     font-size: clamp(1.25rem, 1.8vw, 1.54rem);
     letter-spacing: 0.01em;
+}
+.cover-preview-couple.font-alex-brush {
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(1.52rem, 2.3vw, 1.9rem);
 }
 .cover-preview-bottom {
     display: flex;
@@ -798,6 +820,7 @@ body {
     .cover-preview-couple { font-size: 1.62rem; }
     .cover-preview-couple.font-parisienne { font-size: 1.5rem; }
     .cover-preview-couple.font-cormorant { font-size: 1.38rem; }
+    .cover-preview-couple.font-alex-brush { font-size: 1.66rem; }
 
     .steps-container { flex-direction: column; align-items: center; }
     .step-card { max-width: 100%; }
