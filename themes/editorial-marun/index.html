@@ -375,11 +375,11 @@
   <!-- COVER / LOCKSCREEN OVERLAY -->
   <div
     id="cover-lockscreen"
-    class="fixed inset-0 z-50 flex items-center justify-center"
+    class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto"
     style="background: linear-gradient(160deg, var(--bg-backdrop-start) 0%, var(--bg-backdrop-end) 100%);"
   >
     <div
-      class="invitation-stage grain-overlay flex flex-col justify-between items-center text-center px-6 py-10 sm:py-12 min-h-screen"
+      class="invitation-stage grain-overlay flex flex-col justify-between items-center text-center px-6 py-6 sm:py-10 min-h-full"
       style="background: linear-gradient(180deg, #09090B 0%, #160509 55%, #09090B 100%);"
     >
       <div class="ambient-orb ambient-orb-maroon -top-24 -left-20"></div>
@@ -387,7 +387,7 @@
       <canvas id="ambient-particles-cover" class="absolute inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
 
       <!-- Top Title -->
-      <div class="editorial-inner relative z-10 w-full pt-2 sm:pt-4">
+      <div class="editorial-inner relative z-10 w-full pt-1 sm:pt-3">
         <p class="font-label text-[10px] tracking-[0.24em] text-[var(--text-muted)] mb-2">
           The Wedding Of
         </p>
@@ -411,14 +411,14 @@
       </div>
 
       <!-- Center-Bottom Couple Portrait -->
-      <div class="relative z-10 w-full my-3 sm:my-4 flex items-center justify-center">
-        <div class="editorial-frame-corner shimmer-overlay w-full max-w-[290px] sm:max-w-[350px] aspect-[3/4] overflow-hidden relative rounded-[4px]">
+      <div class="relative z-10 w-full my-2 sm:my-3 flex items-center justify-center">
+        <div class="editorial-frame-corner shimmer-overlay w-full max-w-[260px] sm:max-w-[330px] max-h-[40vh] sm:max-h-[46vh] aspect-[3/4] overflow-hidden relative rounded-[4px]">
           <img
             id="cover-photo"
             src="/assets/images/theme-cover-gold.jpg"
             alt="Potret Mempelai"
             class="w-full h-full object-cover object-top cover-portrait-mask"
-            onerror="this.src='/assets/images/theme-cover-gold.jpg';"
+            onerror="this.onerror=null;this.src='/assets/images/theme-cover-gold.jpg';"
           />
         </div>
       </div>
@@ -485,7 +485,7 @@
             src="/assets/images/theme-cover-gold.jpg"
             alt="Potret Utama Mempelai"
             class="w-full h-full object-cover object-top cover-portrait-mask will-change-transform"
-            onerror="this.src='/assets/images/theme-cover-gold.jpg';"
+            onerror="this.onerror=null;this.src='/assets/images/theme-cover-gold.jpg';"
           />
         </div>
       </div>
@@ -544,7 +544,7 @@
               src="/assets/images/theme-cover-floral.jpg"
               alt="Mempelai Wanita"
               class="w-full h-full object-cover object-top"
-              onerror="this.src='/assets/images/theme-cover-floral.jpg';"
+              onerror="this.onerror=null;this.src='/assets/images/theme-cover-floral.jpg';"
             />
           </div>
 
@@ -590,7 +590,7 @@
               src="/assets/images/theme-cover-midnight.jpg"
               alt="Mempelai Pria"
               class="w-full h-full object-cover object-top"
-              onerror="this.src='/assets/images/theme-cover-midnight.jpg';"
+              onerror="this.onerror=null;this.src='/assets/images/theme-cover-midnight.jpg';"
             />
           </div>
 
@@ -953,8 +953,15 @@
       src=""
       alt="Preview Galeri"
       class="max-w-full max-h-[82vh] rounded-[6px] object-contain shadow-2xl"
-      onerror="this.src='/assets/images/theme-cover-gold.jpg';"
+      onerror="this.onerror=null;this.src='/assets/images/theme-cover-gold.jpg';"
     />
+
+    <div
+      id="lightbox-counter"
+      class="absolute bottom-5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-black/60 border border-white/15 font-label text-[10px] text-white/90 tracking-[0.2em]"
+    >
+      1 / 1
+    </div>
 
     <button
       id="lightbox-next"
@@ -1071,11 +1078,11 @@
       ]
     };
 
-    // URL parameter detection
+    // URL parameter detection (URLSearchParams.get already decodes percent-encoding and '+')
     const urlParams = new URLSearchParams(window.location.search);
     const currentSlug = (urlParams.get("u") || window.FORCE_SLUG || "demo").trim();
-    const guestRaw = urlParams.get("to") || urlParams.get("kpd") || "";
-    const guestName = guestRaw ? decodeURIComponent(guestRaw.replace(/\+/g, " ")).trim() : "Tamu Undangan";
+    const guestRaw = (urlParams.get("to") || urlParams.get("kpd") || "").trim();
+    const guestName = guestRaw || "Tamu Undangan";
 
     // =========================================================================
     // 2. HELPER FUNCTIONS
@@ -1087,6 +1094,15 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url, allowRelative = false) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (!trimmed || trimmed === "-") return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (allowRelative && /^(\/(?!\/)|data:image\/)/i.test(trimmed)) return trimmed;
+      return "";
     }
 
     function showToast(message) {
@@ -1278,15 +1294,17 @@
     // 3. UNIVERSAL SEJOLI DATA ADAPTER
     // =========================================================================
     function parseQuote(rawQuotes) {
-      if (!rawQuotes) return { text: DEMO_CONFIG.openingQuote, source: DEMO_CONFIG.openingSource };
+      if (rawQuotes === undefined || rawQuotes === null) {
+        return { text: DEMO_CONFIG.openingQuote, source: DEMO_CONFIG.openingSource };
+      }
       if (typeof rawQuotes === "object") {
         return {
-          text: rawQuotes.text || DEMO_CONFIG.openingQuote,
+          text: rawQuotes.text || "",
           source: rawQuotes.source || ""
         };
       }
       const str = String(rawQuotes).trim();
-      if (!str) return { text: "", source: "" };
+      if (!str || str === "-") return { text: "", source: "" };
       const parenMatch = str.match(/^["“]?([\s\S]*?)["”]?\s*\(([^()]+)\)\s*$/);
       if (parenMatch) {
         return { text: parenMatch[1].trim(), source: parenMatch[2].trim() };
@@ -1297,22 +1315,24 @@
     function normalizeConfig(raw) {
       if (!raw || typeof raw !== "object") return { ...DEMO_CONFIG };
 
-      const coupleObj = raw.couple || {};
+      const coupleObj = raw.couple || raw.couples || {};
       const rawBride = coupleObj.bride || raw.bride || {};
       const rawGroom = coupleObj.groom || raw.groom || {};
 
       const brideNickname = rawBride.nickname || rawBride.name || DEMO_CONFIG.bride.nickname;
       const groomNickname = rawGroom.nickname || rawGroom.name || DEMO_CONFIG.groom.nickname;
 
-      const brideParents = rawBride.daughterOf || rawBride.parents ||
+      const brideParentsRaw = rawBride.daughterOf || rawBride.parents ||
         (rawBride.father || rawBride.mother
           ? `Putri dari Bpk. ${rawBride.father || "..."} & Ibu ${rawBride.mother || "..."}`
-          : DEMO_CONFIG.bride.parents);
+          : (Object.keys(rawBride).length ? "" : DEMO_CONFIG.bride.parents));
+      const brideParents = /^putr[ia]\s+dari\s+bpk\.\s*&\s*ibu\s*$/i.test(brideParentsRaw.trim()) ? "" : brideParentsRaw;
 
-      const groomParents = rawGroom.sonOf || rawGroom.parents ||
+      const groomParentsRaw = rawGroom.sonOf || rawGroom.parents ||
         (rawGroom.father || rawGroom.mother
           ? `Putra dari Bpk. ${rawGroom.father || "..."} & Ibu ${rawGroom.mother || "..."}`
-          : DEMO_CONFIG.groom.parents);
+          : (Object.keys(rawGroom).length ? "" : DEMO_CONFIG.groom.parents));
+      const groomParents = /^putr[ia]\s+dari\s+bpk\.\s*&\s*ibu\s*$/i.test(groomParentsRaw.trim()) ? "" : groomParentsRaw;
 
       const rawEvents = Array.isArray(raw.events) ? raw.events : DEMO_CONFIG.events;
       const events = rawEvents.map((ev) => {
@@ -1320,43 +1340,62 @@
         const time = ev.time || (ev.startTime ? `${ev.startTime}${ev.endTime ? ` – ${ev.endTime}` : ""}` : "");
         return {
           title: ev.title || "Acara Pernikahan",
+          rawDate: ev.date || "",
+          startTime: ev.startTime || "",
           dayDate,
           time,
           venue: ev.venue || ev.location || "",
           address: ev.address || "",
-          mapsUrl: ev.mapsUrl || "",
+          mapsUrl: sanitizeUrl(ev.mapsUrl || ""),
           entertainment: ev.entertainment || ""
         };
       });
 
-      const rawStories = Array.isArray(raw.stories) ? raw.stories : (raw.stories === undefined ? DEMO_CONFIG.stories : []);
-      const stories = rawStories.map((st) => ({
-        date: st.date || "",
-        title: st.title || "",
-        description: st.description || "",
-        photo: st.photo || st.image || ""
-      }));
+      const storySource = raw.stories !== undefined ? raw.stories : raw.loveStory;
+      const rawStories = Array.isArray(storySource) ? storySource : (storySource === undefined ? DEMO_CONFIG.stories : []);
+      const stories = rawStories
+        .filter((st) => st && (st.title || st.description || st.photo || st.image))
+        .map((st) => ({
+          date: st.date || "",
+          title: st.title || "",
+          description: st.description || "",
+          photo: sanitizeUrl(st.photo || st.image || "", true)
+        }));
 
       const rawGallery = Array.isArray(raw.gallery) ? raw.gallery : (raw.gallery === undefined ? DEMO_CONFIG.gallery : []);
       const gallery = rawGallery
         .map((g) => (typeof g === "string" ? g : (g?.url || g?.image || g?.src || "")))
+        .map((g) => sanitizeUrl(g, true))
         .filter(Boolean);
 
       const rawGifts = Array.isArray(raw.gifts) ? raw.gifts : (raw.gifts === undefined ? DEMO_CONFIG.gifts : []);
-      const gifts = rawGifts.map((gf) => ({
-        bankName: gf.bankName || gf.bank || "",
-        accountNumber: gf.accountNumber || gf.number || "",
-        accountHolder: gf.accountHolder || gf.accountName || gf.name || "",
-        address: gf.address || "",
-        type: gf.type || (gf.address && !gf.accountNumber ? "kado" : "bank")
-      }));
+      const gifts = rawGifts
+        .filter((gf) => gf && (gf.accountNumber || gf.number || gf.address))
+        .map((gf) => ({
+          bankName: gf.bankName || gf.bank || "",
+          logo: sanitizeUrl(gf.logo || "", true),
+          accountNumber: gf.accountNumber || gf.number || "",
+          accountHolder: gf.accountHolder || gf.accountName || gf.name || "",
+          address: gf.address || "",
+          type: gf.type || (gf.address && !gf.accountNumber ? "kado" : "bank")
+        }));
 
-      const quote = raw.openingQuote
+      const quote = raw.openingQuote !== undefined
         ? { text: raw.openingQuote, source: raw.openingSource || "" }
         : parseQuote(raw.quotes);
 
-      const rawCountdown = raw.eventDateISO || raw.countdownDate || DEMO_CONFIG.eventDateISO;
-      const eventDateISO = String(rawCountdown).includes("T") ? rawCountdown : String(rawCountdown).replace(" ", "T");
+      let rawCountdown = raw.eventDateISO || raw.countdownDate || "";
+      if (!rawCountdown && events[0]?.rawDate && /^\d{4}-\d{2}-\d{2}$/.test(events[0].rawDate.trim())) {
+        const hhmm = (events[0].startTime && /^\d{1,2}:\d{2}$/.test(events[0].startTime.trim()))
+          ? events[0].startTime.trim().padStart(5, "0")
+          : "08:00";
+        rawCountdown = `${events[0].rawDate.trim()}T${hhmm}:00+07:00`;
+      }
+      if (!rawCountdown) rawCountdown = DEMO_CONFIG.eventDateISO;
+      const cdStr = String(rawCountdown).trim();
+      const eventDateISO = /^\d{4}-\d{2}-\d{2}$/.test(cdStr)
+        ? `${cdStr}T08:00:00+07:00`
+        : (cdStr.includes("T") ? cdStr : cdStr.replace(" ", "T"));
 
       const displayDate = raw.weddingDateText || raw.weddingDate || (events[0]?.dayDate || DEMO_CONFIG.weddingDateText);
       const shortDate = raw.weddingDateShort || formatDateShort(raw.countdownDate || eventDateISO) || DEMO_CONFIG.weddingDateShort;
@@ -1365,9 +1404,9 @@
         ? raw.youtubeUrl
         : DEMO_CONFIG.youtubeUrl;
 
-      const musicUrl = (raw.backgroundMusic && String(raw.backgroundMusic).trim()) ||
-        (raw.music && String(raw.music).trim()) ||
-        (raw.musicUrl && String(raw.musicUrl).trim()) ||
+      const musicUrl = sanitizeUrl(raw.backgroundMusic || "", true) ||
+        sanitizeUrl(raw.music || "", true) ||
+        sanitizeUrl(raw.musicUrl || "", true) ||
         DEFAULT_BGM_URL;
 
       return {
@@ -1460,16 +1499,20 @@
       }
 
       // Couple
-      document.getElementById("bride-photo").src = merged.bride.photo;
+      document.getElementById("bride-photo").src = sanitizeUrl(merged.bride.photo, true) || FALLBACK_BRIDE_IMG;
       document.getElementById("bride-nickname").textContent = merged.bride.nickname;
       document.getElementById("bride-fullname").textContent = merged.bride.fullname;
-      document.getElementById("bride-parents").textContent = merged.bride.parents;
+      const brideParentsEl = document.getElementById("bride-parents");
+      brideParentsEl.textContent = merged.bride.parents;
+      brideParentsEl.style.display = merged.bride.parents ? "" : "none";
       renderSocialContainer("bride-social-container", "bride-parents", merged.bride);
 
-      document.getElementById("groom-photo").src = merged.groom.photo;
+      document.getElementById("groom-photo").src = sanitizeUrl(merged.groom.photo, true) || FALLBACK_GROOM_IMG;
       document.getElementById("groom-nickname").textContent = merged.groom.nickname;
       document.getElementById("groom-fullname").textContent = merged.groom.fullname;
-      document.getElementById("groom-parents").textContent = merged.groom.parents;
+      const groomParentsEl = document.getElementById("groom-parents");
+      groomParentsEl.textContent = merged.groom.parents;
+      groomParentsEl.style.display = merged.groom.parents ? "" : "none";
       renderSocialContainer("groom-social-container", "groom-parents", merged.groom);
 
       // Events
@@ -1530,7 +1573,7 @@
           item.innerHTML = `
             ${st.photo ? `
               <div class="w-full max-w-[300px] aspect-[4/3] rounded-[6px] overflow-hidden mb-1">
-                <img src="${escapeHtml(st.photo)}" alt="${escapeHtml(st.title)}" class="w-full h-full object-cover" onerror="this.src='${FALLBACK_COUPLE_IMG}';" />
+                <img src="${escapeHtml(st.photo)}" alt="${escapeHtml(st.title)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_COUPLE_IMG}';" />
               </div>
             ` : ""}
             <span class="font-label text-[10px] text-[var(--text-muted)]">${escapeHtml(st.date)}</span>
@@ -1553,7 +1596,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "aspect-[3/4] rounded-[6px] overflow-hidden focus:outline-none group";
-          btn.innerHTML = `<img src="${escapeHtml(src)}" alt="Galeri ${index + 1}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='${FALLBACK_COUPLE_IMG}';" />`;
+          btn.innerHTML = `<img src="${escapeHtml(src)}" alt="Galeri ${index + 1}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='${FALLBACK_COUPLE_IMG}';" />`;
           btn.addEventListener("click", () => openLightbox(index));
           galleryGrid.appendChild(btn);
         });
@@ -1588,8 +1631,9 @@
             card.querySelector(".btn-copy-gift").addEventListener("click", () => copyText(addr, "Alamat pengiriman berhasil disalin"));
           } else {
             const acc = gift.accountNumber || "";
+            const knownBank = /BCA|MANDIRI|BNI|BRI|BSI|GOPAY|DANA|OVO|SHOPEE/i.test(gift.bankName || "");
             card.innerHTML = `
-              <div class="bg-white rounded-[6px] px-3.5 py-1.5 mb-1 inline-flex items-center justify-center min-h-[36px]">
+              <div class="gift-logo-wrap bg-white rounded-[6px] px-3.5 py-1.5 mb-1 inline-flex items-center justify-center min-h-[36px]">
                 ${getBankLogoSvg(gift.bankName)}
               </div>
               <p class="font-serif-editorial text-[24px] tracking-wider text-[var(--text-pure)] tabular-nums">${escapeHtml(acc)}</p>
@@ -1599,6 +1643,18 @@
                 <span>Salin Nomor</span>
               </button>
             `;
+            if (!knownBank && gift.logo) {
+              const logoWrap = card.querySelector(".gift-logo-wrap");
+              const img = document.createElement("img");
+              img.src = gift.logo;
+              img.alt = gift.bankName || "Bank";
+              img.className = "h-6 w-auto object-contain";
+              img.addEventListener("error", () => {
+                logoWrap.innerHTML = getBankLogoSvg(gift.bankName);
+              }, { once: true });
+              logoWrap.innerHTML = "";
+              logoWrap.appendChild(img);
+            }
             card.querySelector(".btn-copy-gift").addEventListener("click", () => copyText(acc, "Nomor rekening berhasil disalin"));
           }
           giftsContainer.appendChild(card);
@@ -1607,18 +1663,25 @@
         toggleSectionAndNav("gifts", "nav-link-gifts", false);
       }
 
-      startCountdown(merged.eventDateISO, merged.coupleTitle);
+      startCountdown(merged.eventDateISO, merged.coupleTitle, merged.events?.[0] || null);
     }
 
-    function startCountdown(isoDate, title) {
+    function startCountdown(isoDate, title, primaryEvent) {
       if (countdownInterval) clearInterval(countdownInterval);
       const target = new Date(isoDate).getTime();
 
       const calBtn = document.getElementById("btn-save-calendar");
-      if (calBtn && !isNaN(target)) {
-        const startStr = new Date(target).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-        const endStr = new Date(target + 3 * 3600 * 1000).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-        calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("The Wedding of " + title)}&dates=${startStr}/${endStr}`;
+      if (calBtn) {
+        if (!isNaN(target)) {
+          const startStr = new Date(target).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+          const endStr = new Date(target + 3 * 3600 * 1000).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+          const locationText = [primaryEvent?.venue, primaryEvent?.address].filter(Boolean).join(", ");
+          const detailsText = `Undangan pernikahan ${title}.${primaryEvent?.dayDate ? ` ${primaryEvent.dayDate}` : ""}${primaryEvent?.time ? ` (${primaryEvent.time})` : ""}`;
+          calBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("The Wedding of " + title)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(detailsText)}${locationText ? `&location=${encodeURIComponent(locationText)}` : ""}`;
+          calBtn.style.display = "";
+        } else {
+          calBtn.style.display = "none";
+        }
       }
 
       function update() {
@@ -1642,34 +1705,58 @@
     // =========================================================================
     let currentLightboxIndex = 0;
 
+    function updateLightboxView() {
+      const img = document.getElementById("lightbox-image");
+      const counter = document.getElementById("lightbox-counter");
+      const prevBtn = document.getElementById("lightbox-prev");
+      const nextBtn = document.getElementById("lightbox-next");
+      img.src = activeGallery[currentLightboxIndex];
+      if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${activeGallery.length}`;
+      const showNav = activeGallery.length > 1;
+      if (prevBtn) prevBtn.style.display = showNav ? "" : "none";
+      if (nextBtn) nextBtn.style.display = showNav ? "" : "none";
+    }
+
     function openLightbox(index) {
       if (!activeGallery.length) return;
       currentLightboxIndex = index;
       const modal = document.getElementById("lightbox-modal");
-      const img = document.getElementById("lightbox-image");
-      img.src = activeGallery[currentLightboxIndex];
+      updateLightboxView();
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
     }
 
     function closeLightbox() {
       const modal = document.getElementById("lightbox-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      if (document.getElementById("cover-lockscreen").style.display === "none") {
+        document.body.classList.remove("overflow-hidden");
+      }
     }
 
     function stepLightbox(dir) {
       if (!activeGallery.length) return;
       currentLightboxIndex = (currentLightboxIndex + dir + activeGallery.length) % activeGallery.length;
-      document.getElementById("lightbox-image").src = activeGallery[currentLightboxIndex];
+      updateLightboxView();
     }
 
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     document.getElementById("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
     document.getElementById("lightbox-next").addEventListener("click", () => stepLightbox(1));
-    document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+    const lightboxModalEl = document.getElementById("lightbox-modal");
+    lightboxModalEl.addEventListener("click", (e) => {
       if (e.target.id === "lightbox-modal") closeLightbox();
     });
+    let lbTouchStartX = 0;
+    lightboxModalEl.addEventListener("touchstart", (e) => {
+      lbTouchStartX = e.changedTouches[0]?.screenX || 0;
+    }, { passive: true });
+    lightboxModalEl.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.screenX || 0) - lbTouchStartX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
     document.addEventListener("keydown", (e) => {
       const modal = document.getElementById("lightbox-modal");
       if (modal.classList.contains("hidden")) return;
@@ -1776,9 +1863,11 @@
       saved.unshift(entry);
       saveLocalWishes(saved);
 
+      let syncedToCloud = false;
       if (window.supabaseClient) {
         try {
-          await window.supabaseClient.from("wishes").insert([entry]);
+          const { error } = await window.supabaseClient.from("wishes").insert([entry]);
+          if (!error) syncedToCloud = true;
         } catch (err) {
           // localStorage fallback already stored
         }
@@ -1786,30 +1875,42 @@
 
       document.getElementById("rsvp-message").value = "";
       showToast("Terima kasih atas ucapan & doa restu Anda");
-      await loadWishes();
+      if (syncedToCloud) {
+        await loadWishes();
+      } else {
+        renderWishes(saved);
+      }
       btn.disabled = false;
     });
 
     // =========================================================================
     // 7. SCROLL-SPY FOR FLOATING BOTTOM NAV
     // =========================================================================
+    let refreshScrollSpy = () => {};
     function initScrollSpy() {
       const navLinks = Array.from(document.querySelectorAll("#floating-nav a[data-section]"));
       const updateActive = () => {
-        const scrollPos = window.scrollY + window.innerHeight * 0.35;
-        let currentId = "hero";
-        for (const link of navLinks) {
-          if (link.style.display === "none") continue;
-          const sec = document.getElementById(link.dataset.section);
-          if (sec && sec.style.display !== "none" && sec.offsetTop <= scrollPos) {
-            currentId = link.dataset.section;
+        const visibleLinks = navLinks.filter((l) => l.style.display !== "none");
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        let currentId = visibleLinks[0]?.dataset.section || "hero";
+        if (nearBottom && visibleLinks.length) {
+          currentId = visibleLinks[visibleLinks.length - 1].dataset.section;
+        } else {
+          const scrollPos = window.scrollY + window.innerHeight * 0.35;
+          for (const link of visibleLinks) {
+            const sec = document.getElementById(link.dataset.section);
+            if (sec && sec.style.display !== "none" && sec.offsetTop <= scrollPos) {
+              currentId = link.dataset.section;
+            }
           }
         }
         navLinks.forEach((link) => {
           link.classList.toggle("is-active", link.dataset.section === currentId);
         });
       };
+      refreshScrollSpy = updateActive;
       window.addEventListener("scroll", updateActive, { passive: true });
+      window.addEventListener("resize", updateActive, { passive: true });
       updateActive();
     }
 
@@ -1848,28 +1949,36 @@
       const audioContainer = document.getElementById("floating-audio-container");
       const audioIcon = document.getElementById("audio-icon");
       const floatingNav = document.getElementById("floating-nav");
+      let coverParticles = null;
 
+      audio.addEventListener("play", () => audioIcon.classList.add("animate-spin-slow"));
+      audio.addEventListener("pause", () => audioIcon.classList.remove("animate-spin-slow"));
+      audio.addEventListener("ended", () => audioIcon.classList.remove("animate-spin-slow"));
+
+      let isOpening = false;
       openBtn.addEventListener("click", () => {
+        if (isOpening) return;
+        isOpening = true;
+        openBtn.disabled = true;
         cover.classList.add("is-opening");
         document.body.classList.remove("overflow-hidden");
 
-        audio.play().then(() => {
-          audioIcon.classList.add("animate-spin-slow");
-        }).catch(() => {});
+        audio.play().catch(() => {});
 
         setTimeout(() => {
           cover.style.display = "none";
+          if (coverParticles) coverParticles.stop();
           audioContainer.classList.remove("opacity-0", "pointer-events-none");
           floatingNav.classList.remove("opacity-0", "pointer-events-none");
+          refreshScrollSpy();
         }, 1650);
       });
 
       document.getElementById("floating-audio-btn").addEventListener("click", () => {
         if (audio.paused) {
-          audio.play().then(() => audioIcon.classList.add("animate-spin-slow")).catch(() => {});
+          audio.play().catch(() => showToast("Tidak dapat memutar audio latar"));
         } else {
           audio.pause();
-          audioIcon.classList.remove("animate-spin-slow");
         }
       });
 
@@ -1896,10 +2005,12 @@
 
       function initAmbientParticles(canvasId, count) {
         const canvas = document.getElementById(canvasId);
-        if (!canvas || prefersReduced) return;
+        if (!canvas || prefersReduced) return { stop() {} };
         const ctx = canvas.getContext("2d");
         let w = 0;
         let h = 0;
+        let rafId = null;
+        let stopped = false;
         const dots = [];
 
         function resize() {
@@ -1921,6 +2032,7 @@
         }
 
         function draw() {
+          if (stopped) return;
           ctx.clearRect(0, 0, w, h);
           for (const d of dots) {
             d.y -= d.vy;
@@ -1934,12 +2046,20 @@
             ctx.fillStyle = `rgba(243, 236, 238, ${d.alpha})`;
             ctx.fill();
           }
-          requestAnimationFrame(draw);
+          rafId = requestAnimationFrame(draw);
         }
         draw();
+
+        return {
+          stop() {
+            stopped = true;
+            if (rafId) cancelAnimationFrame(rafId);
+            window.removeEventListener("resize", resize);
+          }
+        };
       }
 
-      initAmbientParticles("ambient-particles-cover", 28);
+      coverParticles = initAmbientParticles("ambient-particles-cover", 28);
       initAmbientParticles("ambient-particles-main", 34);
     });
   </script>

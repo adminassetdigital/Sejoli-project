@@ -295,6 +295,35 @@ function createMockSupabaseClient() {
         ]);
 
         localStorage.setItem(STORAGE_PREFIX + 'seeded', 'v3');
+    } else {
+        // Non-destructive sync for newly added demo themes on returning browsers
+        const existingInvs = getTable('invitations');
+        if (!existingInvs.some(i => i.slug === 'demo-editorial-marun')) {
+            const baseConfig = existingInvs.find(i => i.slug === 'demo')?.config || existingInvs[0]?.config;
+            if (baseConfig) {
+                existingInvs.push({
+                    id: 'inv-client-demo-editorial-marun',
+                    slug: 'demo-editorial-marun',
+                    password: 'demo',
+                    expiry_days: 365,
+                    created_at: new Date().toISOString(),
+                    config: { ...baseConfig, youtubeUrl: 'https://youtu.be/5xO7pXl8Pq4?si=RXaKCKDdDqXKssEQ', theme: 'editorial-marun' }
+                });
+                setTable('invitations', existingInvs);
+            }
+        }
+        const existingSettings = getTable('admin_settings');
+        const pricingRow = existingSettings.find(s => s.key === 'theme_pricing_json');
+        if (pricingRow && pricingRow.value) {
+            try {
+                const parsed = JSON.parse(pricingRow.value);
+                if (!parsed['editorial-marun']) {
+                    parsed['editorial-marun'] = { '1': '99000', '2': '149000', '3': '199000', orig: '250000' };
+                    pricingRow.value = JSON.stringify(parsed);
+                    setTable('admin_settings', existingSettings);
+                }
+            } catch (e) {}
+        }
     }
 
     class MockQueryBuilder {
