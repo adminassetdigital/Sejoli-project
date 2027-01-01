@@ -177,14 +177,54 @@
       overflow: visible;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Hero Parallax Depth Layer (overscan 120% centered) */
+    .hero-parallax-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -10%;
+      width: 100%;
+      height: 120%;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      pointer-events: none;
     }
-    .reveal.visible {
+
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition:
+        opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible,
+    .reveal-scale.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+    .reveal-delay-4 { transition-delay: 320ms; }
+    .reveal-delay-5 { transition-delay: 400ms; }
+    .reveal-delay-6 { transition-delay: 480ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     .paper-surface {
@@ -298,19 +338,21 @@
 
     <!-- HERO SECTION -->
     <section id="hero" class="relative min-h-[92vh] w-full flex flex-col justify-between items-center text-center overflow-hidden">
-      <img
-        id="hero-photo"
-        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-        data-fallback="/assets/images/theme-cover-gold.jpg"
-        alt="Hero Portrait"
-        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-105"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#FAF7F2]"></div>
+      <div id="hero-parallax-layer" class="hero-parallax-layer" aria-hidden="true">
+        <img
+          id="hero-photo"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          data-fallback="/assets/images/theme-cover-gold.jpg"
+          alt="Hero Portrait"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#FAF7F2] pointer-events-none"></div>
 
       <div class="relative z-10 pt-14 px-6"></div>
 
       <div class="relative z-10 w-full max-w-2xl mx-auto px-6 pb-10 pt-20">
-        <div class="glass-card rounded-3xl px-6 sm:px-10 py-8 ornament-frame">
+        <div class="glass-card rounded-3xl px-6 sm:px-10 py-8 ornament-frame reveal-scale">
           <p class="font-serif italic text-sm text-champagne-600 mb-1">We Are Getting Married</p>
           <h2 id="hero-couple-wrap" class="font-script text-5xl text-obsidian-900 safe-script">
             <span id="hero-groom-name" class="inline-block leading-relaxed overflow-visible">Soren</span>
@@ -342,14 +384,16 @@
     </section>
 
     <!-- PROFIL MEMPELAI (#couple) -->
-    <section id="couple" class="w-full max-w-4xl mx-auto px-6 py-16 text-center reveal">
+    <section id="couple" class="w-full max-w-4xl mx-auto px-6 py-16 text-center">
       <div id="couple-section">
-        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Mempelai</p>
-        <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Groom &amp; Bride</h3>
+        <div class="reveal">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Mempelai</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Groom &amp; Bride</h3>
+        </div>
 
         <div class="mt-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 md:gap-8 items-center">
           <!-- Groom Card -->
-          <div class="glass-card rounded-3xl p-6 ornament-frame h-full flex flex-col justify-center">
+          <div class="glass-card rounded-3xl p-6 ornament-frame h-full flex flex-col justify-center reveal-left reveal-delay-1">
             <div class="w-40 h-52 mx-auto rounded-t-full rounded-b-2xl overflow-hidden border-2 border-champagne-300/60 shadow-md mb-5">
               <img
                 id="groom-photo"
@@ -370,14 +414,14 @@
           </div>
 
           <!-- Ampersand Divider -->
-          <div class="my-2 md:my-0 flex items-center justify-center gap-4 md:flex-col">
+          <div class="my-2 md:my-0 flex items-center justify-center gap-4 md:flex-col reveal-scale reveal-delay-2">
             <span class="h-[1px] w-16 md:w-[1px] md:h-16 bg-champagne-300/70"></span>
             <span class="font-script text-4xl text-champagne-500 safe-script">&amp;</span>
             <span class="h-[1px] w-16 md:w-[1px] md:h-16 bg-champagne-300/70"></span>
           </div>
 
           <!-- Bride Card -->
-          <div class="glass-card rounded-3xl p-6 ornament-frame h-full flex flex-col justify-center">
+          <div class="glass-card rounded-3xl p-6 ornament-frame h-full flex flex-col justify-center reveal-right reveal-delay-3">
             <div class="w-40 h-52 mx-auto rounded-t-full rounded-b-2xl overflow-hidden border-2 border-champagne-300/60 shadow-md mb-5">
               <img
                 id="bride-photo"
@@ -401,24 +445,24 @@
     </section>
 
     <!-- LIVE COUNTDOWN TIMER -->
-    <section class="w-full max-w-3xl mx-auto px-6 py-8 reveal">
-      <div class="rounded-3xl bg-obsidian-900 text-white p-7 sm:p-10 text-center relative overflow-hidden shadow-xl border border-champagne-400/30">
+    <section class="w-full max-w-3xl mx-auto px-6 py-8">
+      <div class="rounded-3xl bg-obsidian-900 text-white p-7 sm:p-10 text-center relative overflow-hidden shadow-xl border border-champagne-400/30 reveal-scale">
         <h3 class="font-serif text-2xl mt-1 mb-5 text-white">Save The Date</h3>
 
         <div class="grid grid-cols-4 gap-2.5">
-          <div class="glass-dark rounded-2xl py-3 px-1">
+          <div class="glass-dark rounded-2xl py-3 px-1 reveal reveal-delay-1">
             <span id="cd-days" class="block font-serif text-3xl font-semibold text-champagne-200 leading-none tabular-nums">00</span>
             <span class="block text-[9px] uppercase tracking-[0.18em] text-white/70 mt-1.5">Hari</span>
           </div>
-          <div class="glass-dark rounded-2xl py-3 px-1">
+          <div class="glass-dark rounded-2xl py-3 px-1 reveal reveal-delay-2">
             <span id="cd-hours" class="block font-serif text-3xl font-semibold text-champagne-200 leading-none tabular-nums">00</span>
             <span class="block text-[9px] uppercase tracking-[0.18em] text-white/70 mt-1.5">Jam</span>
           </div>
-          <div class="glass-dark rounded-2xl py-3 px-1">
+          <div class="glass-dark rounded-2xl py-3 px-1 reveal reveal-delay-3">
             <span id="cd-minutes" class="block font-serif text-3xl font-semibold text-champagne-200 leading-none tabular-nums">00</span>
             <span class="block text-[9px] uppercase tracking-[0.18em] text-white/70 mt-1.5">Menit</span>
           </div>
-          <div class="glass-dark rounded-2xl py-3 px-1">
+          <div class="glass-dark rounded-2xl py-3 px-1 reveal reveal-delay-4">
             <span id="cd-seconds" class="block font-serif text-3xl font-semibold text-champagne-200 leading-none tabular-nums">00</span>
             <span class="block text-[9px] uppercase tracking-[0.18em] text-white/70 mt-1.5">Detik</span>
           </div>
@@ -438,19 +482,23 @@
     </section>
 
     <!-- RANGKAIAN ACARA (#events) -->
-    <section id="events" class="w-full max-w-4xl mx-auto px-6 py-12 text-center reveal">
+    <section id="events" class="w-full max-w-4xl mx-auto px-6 py-12 text-center">
       <div id="event-section">
-        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Rangkaian Acara</p>
-        <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Wedding Events</h3>
+        <div class="reveal">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Rangkaian Acara</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Wedding Events</h3>
+        </div>
         <div id="events-container" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
     <!-- VIDEO KEBAHAGIAAN (#video-section) -->
-    <section id="video-section" class="w-full max-w-4xl mx-auto px-6 py-12 text-center reveal">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Cinema</p>
-      <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Prewedding Film</h3>
-      <div class="mt-6 glass-card rounded-3xl p-2.5 sm:p-4 ornament-frame">
+    <section id="video-section" class="w-full max-w-4xl mx-auto px-6 py-12 text-center">
+      <div class="reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Cinema</p>
+        <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Prewedding Film</h3>
+      </div>
+      <div class="mt-6 glass-card rounded-3xl p-2.5 sm:p-4 ornament-frame reveal-scale reveal-delay-1">
         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-obsidian-900">
           <iframe
             id="video-iframe"
@@ -466,9 +514,9 @@
     </section>
 
     <!-- KISAH CINTA (#stories) -->
-    <section id="stories" class="w-full max-w-3xl mx-auto px-6 py-12 reveal">
+    <section id="stories" class="w-full max-w-3xl mx-auto px-6 py-12">
       <div id="story-section">
-        <div class="text-center mb-8">
+        <div class="text-center mb-8 reveal">
           <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Our Journey</p>
           <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Kisah Cinta</h3>
         </div>
@@ -477,9 +525,9 @@
     </section>
 
     <!-- GALERI FOTO (#gallery) -->
-    <section id="gallery" class="w-full max-w-6xl mx-auto px-6 py-12 reveal">
+    <section id="gallery" class="w-full max-w-6xl mx-auto px-6 py-12">
       <div id="gallery-section">
-        <div class="text-center mb-8">
+        <div class="text-center mb-8 reveal">
           <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Moments</p>
           <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Galeri Bahagia</h3>
         </div>
@@ -488,26 +536,28 @@
     </section>
 
     <!-- AMPLOP DIGITAL / HADIAH (#gifts) -->
-    <section id="gifts" class="w-full max-w-4xl mx-auto px-6 py-12 text-center reveal">
+    <section id="gifts" class="w-full max-w-4xl mx-auto px-6 py-12 text-center">
       <div id="gift-section">
-        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Tanda Kasih</p>
-        <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Amplop Digital</h3>
-        <p class="mt-2.5 text-xs sm:text-sm text-obsidian-700/80 leading-relaxed max-w-md mx-auto">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara cashless:
-        </p>
+        <div class="reveal">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Tanda Kasih</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">Amplop Digital</h3>
+          <p class="mt-2.5 text-xs sm:text-sm text-obsidian-700/80 leading-relaxed max-w-md mx-auto">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara cashless:
+          </p>
+        </div>
         <div id="gifts-container" class="mt-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
     <!-- RSVP & BUKU TAMU (#rsvp) -->
-    <section id="rsvp" class="w-full max-w-3xl mx-auto px-6 py-12 reveal">
+    <section id="rsvp" class="w-full max-w-3xl mx-auto px-6 py-12">
       <div id="rsvp-section">
-        <div class="text-center mb-7">
+        <div class="text-center mb-7 reveal">
           <p class="text-[11px] uppercase tracking-[0.35em] text-champagne-500 font-semibold">Konfirmasi &amp; Doa</p>
           <h3 class="font-serif text-3xl sm:text-4xl text-obsidian-900 mt-1 font-semibold">RSVP &amp; Ucapan</h3>
         </div>
 
-        <form id="rsvp-form" class="glass-card rounded-3xl p-6 space-y-4 ornament-frame">
+        <form id="rsvp-form" class="glass-card rounded-3xl p-6 space-y-4 ornament-frame reveal-scale reveal-delay-1">
           <div>
             <label for="rsvp-name" class="block text-[11px] uppercase tracking-[0.18em] text-obsidian-700 font-semibold mb-1.5">Nama Lengkap</label>
             <input
@@ -553,18 +603,18 @@
         </form>
 
         <!-- Wishes Header & Counter -->
-        <div class="mt-8 flex items-center justify-between px-1 mb-3">
+        <div class="mt-8 flex items-center justify-between px-1 mb-3 reveal">
           <p class="text-xs uppercase tracking-[0.2em] text-obsidian-700 font-semibold">Buku Tamu</p>
           <span id="wishes-count-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-champagne-200/80 text-obsidian-900 font-semibold">0 Ucapan</span>
         </div>
 
         <!-- Wishes Wall -->
-        <div id="wishes-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+        <div id="wishes-list" class="space-y-3 max-h-96 overflow-y-auto pr-1 reveal reveal-delay-1"></div>
       </div>
     </section>
 
     <!-- CLEAN FOOTER -->
-    <footer class="w-full max-w-2xl mx-auto px-6 pt-12 pb-8 text-center">
+    <footer class="w-full max-w-2xl mx-auto px-6 pt-12 pb-8 text-center reveal">
       <div class="flex items-center justify-center gap-3 text-champagne-400 mb-4">
         <span class="h-[1px] w-12 bg-champagne-300/80"></span>
         <i class="fa-solid fa-heart text-xs"></i>
@@ -1209,6 +1259,64 @@
       let currentLightboxIdx = 0;
       let countdownInterval = null;
       let refreshScrollSpy = () => {};
+      let revealObserver = null;
+
+      const REVEAL_SELECTOR = '.reveal, .reveal-left, .reveal-right, .reveal-scale';
+
+      function initRevealObserver() {
+        if (revealObserver) return revealObserver;
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => el.classList.add('visible'));
+          return null;
+        }
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        return revealObserver;
+      }
+
+      function observeReveals(forceAboveFold = false) {
+        const observer = initRevealObserver();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
+          if (el.classList.contains('visible')) return;
+          if (!observer) {
+            el.classList.add('visible');
+            return;
+          }
+          if (forceAboveFold) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.96 && rect.bottom > 0) {
+              el.classList.add('visible');
+              observer.unobserve(el);
+              return;
+            }
+            if (rect.bottom <= 0) {
+              el.classList.add('visible');
+              observer.unobserve(el);
+              return;
+            }
+          }
+          observer.observe(el);
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!revealObserver) return;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        document.querySelectorAll('.reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible), .reveal-scale:not(.visible)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom <= 0 || (rect.top < vh * 0.92 && rect.bottom > 0)) {
+            el.classList.add('visible');
+            revealObserver.unobserve(el);
+          }
+        });
+      }, { passive: true });
 
       function applyConfig(cfg) {
         const merged = normalizeConfig(cfg);
@@ -1276,7 +1384,8 @@
         const eventsContainer = document.getElementById('events-container');
         if (merged.events && merged.events.length > 0) {
           toggleSectionAndNav('events', 'nav-link-events', true);
-          eventsContainer.innerHTML = merged.events.map((ev) => {
+          eventsContainer.innerHTML = merged.events.map((ev, idx) => {
+            const delayClass = `reveal-delay-${(idx % 4) + 1}`;
             const mapsBtn = ev.mapsUrl
               ? `<a href="${escapeHtml(ev.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian-900 text-champagne-200 text-xs font-semibold uppercase tracking-[0.15em] hover:bg-champagne-500 hover:text-white transition-colors">
                    <i class="fa-solid fa-location-dot"></i>
@@ -1290,7 +1399,7 @@
                  </div>`
               : '';
             return `
-              <div class="glass-card rounded-3xl p-6 ornament-frame">
+              <div class="glass-card rounded-3xl p-6 ornament-frame reveal ${delayClass}">
                 <p class="font-script text-4xl text-champagne-600 safe-script">${escapeHtml(ev.title)}</p>
                 <div class="mt-2 space-y-1 text-obsidian-800">
                   <p class="font-serif text-lg font-semibold">${escapeHtml(ev.dayDate)}</p>
@@ -1323,8 +1432,8 @@
         const storiesContainer = document.getElementById('stories-container');
         if (merged.stories && merged.stories.length > 0) {
           toggleSectionAndNav('stories', 'nav-link-stories', true);
-          storiesContainer.innerHTML = merged.stories.map((st) => `
-            <div class="relative">
+          storiesContainer.innerHTML = merged.stories.map((st, idx) => `
+            <div class="relative reveal-left reveal-delay-${(idx % 3) + 1}">
               <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-champagne-400 border-2 border-ivory shadow"></span>
               <div class="glass-card rounded-2xl p-5 text-left">
                 ${st.date ? `<span class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full bg-champagne-100 text-champagne-600 mb-2">${escapeHtml(st.date)}</span>` : ''}
@@ -1344,7 +1453,7 @@
         if (galleryImages.length > 0) {
           toggleSectionAndNav('gallery', 'nav-link-gallery', true);
           galleryGrid.innerHTML = galleryImages.map((imgUrl, idx) => `
-            <button type="button" data-idx="${idx}" class="gallery-item group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-sm border border-champagne-200/70 focus:outline-none">
+            <button type="button" data-idx="${idx}" class="gallery-item reveal-scale reveal-delay-${(idx % 6) + 1} group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-sm border border-champagne-200/70 focus:outline-none">
               <img src="${escapeHtml(imgUrl)}" alt="Galeri ${idx + 1}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.onerror=null;this.src='${FALLBACK_COUPLE_IMG}';" />
               <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                 <i class="fa-solid fa-magnifying-glass-plus text-white opacity-0 group-hover:opacity-100 transition-opacity text-lg drop-shadow"></i>
@@ -1363,10 +1472,10 @@
         giftsContainer.innerHTML = '';
         if (merged.gifts && merged.gifts.length > 0) {
           toggleSectionAndNav('gifts', 'nav-link-gifts', true);
-          merged.gifts.forEach((g) => {
+          merged.gifts.forEach((g, idx) => {
             const isPhysical = g.type === 'kado' || (!g.accountNumber && g.address);
             const card = document.createElement('div');
-            card.className = 'glass-card rounded-3xl p-5 flex flex-col items-center text-center ornament-frame';
+            card.className = `glass-card rounded-3xl p-5 flex flex-col items-center text-center ornament-frame reveal reveal-delay-${(idx % 4) + 1}`;
             if (isPhysical) {
               const addr = g.address || g.accountNumber || '';
               card.innerHTML = `
@@ -1418,6 +1527,7 @@
 
         // Countdown & Google Calendar Link
         startCountdown(merged.weddingDateISO, merged.title, merged.events?.[0] || null);
+        observeReveals(false);
       }
 
       function startCountdown(isoDate, title, primaryEvent) {
@@ -1745,10 +1855,15 @@
           bgmAudio.play().catch(() => setAudioVisual(false));
 
           setTimeout(() => {
+            observeReveals(true);
+          }, 420);
+
+          setTimeout(() => {
             cover.style.display = 'none';
             floatingNav.classList.remove('opacity-0', 'pointer-events-none');
             audioContainer.classList.remove('opacity-0', 'pointer-events-none');
             refreshScrollSpy();
+            observeReveals(true);
           }, 1700);
         });
 
@@ -1760,13 +1875,36 @@
           }
         });
 
-        // Scroll Reveal Observer
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-          });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        // Hero Parallax Depth (0.4x background vs 1.0x foreground)
+        const heroSection = document.getElementById('hero');
+        const heroParallaxLayer = document.getElementById('hero-parallax-layer');
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let parallaxTicking = false;
+
+        const updateHeroParallax = () => {
+          parallaxTicking = false;
+          if (!heroSection || !heroParallaxLayer || prefersReducedMotion) return;
+          const scrollTop = window.scrollY || window.pageYOffset || 0;
+          const heroHeight = heroSection.offsetHeight || window.innerHeight || 800;
+          if (scrollTop <= heroHeight * 1.25) {
+            const offsetY = Math.round(scrollTop * 0.4 * 100) / 100;
+            heroParallaxLayer.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+          }
+        };
+
+        const requestHeroParallax = () => {
+          if (!parallaxTicking) {
+            parallaxTicking = true;
+            window.requestAnimationFrame(updateHeroParallax);
+          }
+        };
+
+        window.addEventListener('scroll', requestHeroParallax, { passive: true });
+        window.addEventListener('resize', requestHeroParallax, { passive: true });
+        updateHeroParallax();
+
+        // Initial Scroll Reveal Registration
+        observeReveals(false);
       });
     })();
   </script>
